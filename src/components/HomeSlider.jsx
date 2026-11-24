@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { RichText } from './RichText'
@@ -12,10 +12,7 @@ function SmartLink({ href, children, className }) {
   return <Link to={href} className={className}>{children}</Link>
 }
 
-export default function HomeSlider({ items = [], interval = 6500, videoSrc = '/assets/home-background.mp4' }) {
-  const heroRef = useRef(null)
-  const videoRef = useRef(null)
-  const resumeRef = useRef(null)
+export default function HomeSlider({ items = [], interval = 6500 }) {
   const [active, setActive] = useState(0)
   const [reduced, setReduced] = useState(false)
 
@@ -46,63 +43,6 @@ export default function HomeSlider({ items = [], interval = 6500, videoSrc = '/a
     return () => window.clearInterval(timer)
   }, [reduced, slides.length, interval])
 
-  useEffect(() => {
-    const hero = heroRef.current
-    const video = videoRef.current
-    if (!hero || reduced) return undefined
-
-    let frame = 0
-    const syncScroll = () => {
-      if (frame) return
-      frame = window.requestAnimationFrame(() => {
-        frame = 0
-        const rect = hero.getBoundingClientRect()
-        const progress = Math.min(1, Math.max(0, -rect.top / Math.max(rect.height, 1)))
-        if (video && Number.isFinite(video.duration) && video.duration > 0) {
-          try {
-            video.currentTime = progress * video.duration
-          } catch {
-            // video henüz aranabilir durumda değil; sonraki kaydırmada tekrar denenecek.
-          }
-        }
-        if (progress > 0 && progress < 1) {
-          video?.play().catch(() => {})
-        } else {
-          video?.pause()
-        }
-      })
-    }
-
-    const onScroll = () => {
-      syncScroll()
-      if (resumeRef.current) window.clearTimeout(resumeRef.current)
-      resumeRef.current = window.setTimeout(() => {
-        const rect = hero.getBoundingClientRect()
-        if (rect.bottom > 0 && rect.top < window.innerHeight) video?.play().catch(() => {})
-        else video?.pause()
-      }, 180)
-    }
-
-    const onReady = () => {
-      const rect = hero.getBoundingClientRect()
-      if (rect.bottom > 0 && rect.top < window.innerHeight) video?.play().catch(() => {})
-      syncScroll()
-    }
-
-    video?.addEventListener('loadedmetadata', onReady)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', syncScroll)
-    onReady()
-
-    return () => {
-      if (frame) window.cancelAnimationFrame(frame)
-      if (resumeRef.current) window.clearTimeout(resumeRef.current)
-      video?.removeEventListener('loadedmetadata', onReady)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', syncScroll)
-    }
-  }, [reduced])
-
   if (!slides.length) return null
   const slide = slides[active] || slides[0]
 
@@ -112,43 +52,30 @@ export default function HomeSlider({ items = [], interval = 6500, videoSrc = '/a
 
   return (
     <section
-      ref={heroRef}
       className="blueprint relative isolate min-h-[78vh] overflow-hidden bg-plum-900 text-white"
       aria-label="Ana sayfa tanıtım alanı"
     >
-      {videoSrc && (
-        <video
-          ref={videoRef}
-          className="absolute inset-0 -z-30 h-full w-full object-cover"
-          src={videoSrc}
-          muted
-          loop
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-        />
-      )}
-      <div className="absolute inset-0 -z-20 bg-gradient-to-r from-plum-900 via-plum-900/90 to-brand-900/60" />
+      <div className="absolute inset-0 -z-30 bg-gradient-to-r from-plum-900 via-plum-900/95 to-brand-900/70" />
       {slide.src && (
         <div
-          className="absolute inset-0 -z-10 bg-cover bg-center opacity-45 mix-blend-luminosity"
+          className="absolute inset-0 -z-20 bg-cover bg-center opacity-20 blur-[3px]"
           style={{ backgroundImage: `url("${mediaUrl(slide.src)}")` }}
           role="img"
           aria-label={slide.alt || ''}
         />
       )}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-plum-900/90 via-transparent to-plum-900/30" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-plum-900/95 via-plum-900/40 to-plum-900/20" />
 
-      <div className="mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-center px-5 py-24 lg:px-10">
-        <div className="relative z-10 max-w-4xl">
+      <div className="relative mx-auto grid min-h-[78vh] max-w-7xl gap-10 px-5 py-20 lg:grid-cols-12 lg:items-center lg:px-10 lg:py-24">
+        <div className="relative z-10 lg:col-span-7">
           {slide.kicker && <p className="section-kicker on-dark mb-6">{slide.kicker}</p>}
           {slide.title && (
-            <h1 className="section-title text-5xl sm:text-6xl lg:text-7xl">
+            <h1 className="section-title text-4xl sm:text-5xl lg:text-6xl">
               <RichText text={slide.title} />
             </h1>
           )}
           {slide.text && (
-            <p className="mt-8 max-w-2xl text-base leading-relaxed text-brand-100 sm:text-lg">
+            <p className="mt-7 max-w-2xl text-sm leading-relaxed text-brand-100 sm:text-base">
               {slide.text}
             </p>
           )}
@@ -165,8 +92,21 @@ export default function HomeSlider({ items = [], interval = 6500, videoSrc = '/a
           )}
         </div>
 
+        {slide.src && (
+          <div className="relative hidden lg:col-span-5 lg:block">
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-sm border border-white/15 bg-plum-900 shadow-[0_30px_80px_rgba(10,10,25,.45)]">
+              <img src={mediaUrl(slide.src)} alt={slide.alt || ''} className="h-full w-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-plum-900/45 via-transparent to-transparent" />
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[10px] tracking-[0.25em] text-brand-100/80">
+                <span>TATAROĞLU YAPI</span>
+                <span>{String(active + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}</span>
+              </div>
+            </div>
+          </div>
+        )}
+
         {slides.length > 1 && (
-          <div className="relative z-10 mt-16 flex items-center gap-4">
+          <div className="relative z-10 mt-4 flex items-center gap-4 lg:col-span-12">
             <button
               type="button"
               onClick={() => go(-1)}

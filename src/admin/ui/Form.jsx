@@ -38,6 +38,61 @@ export function Input(props) {
   return <input {...rest} className={`${inputClass} ${className}`} />
 }
 
+let mediaListCache = null
+
+export function notifyMediaUploaded() {
+  mediaListCache = null
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event('media-uploaded'))
+}
+
+export function MediaPicker({ value = '', onChange }) {
+  const [items, setItems] = useState(mediaListCache || [])
+
+  useEffect(() => {
+    const load = () => {
+      if (mediaListCache) {
+        setItems(mediaListCache)
+        return
+      }
+      const adminKey = localStorage.getItem('adminKey') || 'local-dev-key'
+      fetch(`${API_BASE}/uploads`, { headers: { 'x-admin-key': adminKey } })
+        .then((response) => (response.ok ? response.json() : Promise.reject(new Error('Medya listesi alınamadı'))))
+        .then((list) => {
+          mediaListCache = list
+          setItems(list)
+        })
+        .catch(() => setItems([]))
+    }
+    load()
+    window.addEventListener('media-uploaded', load)
+    return () => window.removeEventListener('media-uploaded', load)
+  }, [])
+
+  if (!items.length) return null
+
+  return (
+    <div className="mt-3">
+      <p className="mb-1.5 text-[11px] font-semibold text-plum-700">Medyadan seç</p>
+      <div className="flex gap-2 overflow-x-auto rounded-sm border border-line bg-surface p-2">
+        {items.map((item) => (
+          <button
+            key={item.name}
+            type="button"
+            onClick={() => onChange(item.url)}
+            title={item.name}
+            aria-label={`${item.name} görselini seç`}
+            className={`h-12 w-16 shrink-0 overflow-hidden rounded-sm border-2 transition ${
+              value === item.url ? 'border-brand-700' : 'border-transparent hover:border-brand-300'
+            }`}
+          >
+            <img src={mediaUrl(item.url)} alt={item.name} className="h-full w-full object-cover" />
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export function ImageField({ label, hint, value = '', onChange }) {
   const [file, setFile] = useState(null)
   const [uploading, setUploading] = useState(false)
@@ -59,6 +114,7 @@ export function ImageField({ label, hint, value = '', onChange }) {
       const result = await response.json()
       if (!response.ok) throw new Error(result.message || 'Yükleme hatası')
       onChange(result.url)
+      notifyMediaUploaded()
       setFile(null)
     } catch (uploadError) {
       setError(uploadError.message)
@@ -93,6 +149,7 @@ export function ImageField({ label, hint, value = '', onChange }) {
           <Upload className="h-3.5 w-3.5" /> {uploading ? 'Yükleniyor…' : 'Yükle'}
         </button>
       </div>
+      <MediaPicker value={value} onChange={onChange} />
       <Input
         value={value}
         onChange={(event) => onChange(event.target.value)}

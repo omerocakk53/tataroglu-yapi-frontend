@@ -60,8 +60,8 @@ export default function SiteSettingsForm({ value, onSave, saving }) {
 
       <Panel
         title="Ana Sayfa Slider"
-        hint="Ana sayfadaki tanıtım alanı. Görseller buradan yüklenir; video arka planda kaydırma ile senkron oynatılır."
-        description="Slider kapalıysa mevcut statik tanıtım alanı gösterilir. Boş görsel bırakılırsa arka plan videosu ve soyut yer tutucu kullanılır."
+        hint="Ana sayfadaki kampanya görselleri buradan yönetilir. Video artık tüm sitenin arkasında soluk bir katman olarak oynar."
+        description="Slider kapalıysa mevcut statik tanıtım alanı gösterilir. Slayt başlıklarını ve metinlerini görseldeki yazılarla aynı tutun."
       >
         <Toggle
           checked={Boolean(slider.enabled)}
@@ -109,7 +109,7 @@ export default function SiteSettingsForm({ value, onSave, saving }) {
               </Field>
               <ImageField
                 label="Slayt görseli"
-                hint="Medya paneline yükleyebilir veya /uploads/... yolunu yazabilirsiniz. Boşsa video arka plan görünür."
+                hint="Kampanya görseli. Medya paneline yükleyebilir veya listeden seçebilirsiniz; metinler görseldeki yazılarla eşleşmelidir."
                 value={item.src || ''}
                 onChange={(src) => patch({ src })}
               />

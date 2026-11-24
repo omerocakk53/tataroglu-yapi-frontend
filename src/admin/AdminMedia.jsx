@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Image as ImageIcon, Upload } from 'lucide-react'
 import { useApi } from '../hooks/useApi'
 import { API_BASE, mediaUrl } from '../lib/api'
-import { Field } from './ui/Form'
+import { Field, notifyMediaUploaded } from './ui/Form'
 
 export default function AdminMedia() {
   const { data, loading, error, refetch } = useApi('/uploads')
@@ -27,6 +27,7 @@ export default function AdminMedia() {
       if (!response.ok) throw new Error(result.message || 'Yükleme hatası')
       setMessage(`${result.url} yüklendi`)
       setFile(null)
+      notifyMediaUploaded()
       refetch?.()
     } catch (uploadError) {
       setMessage(uploadError.message)

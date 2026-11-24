@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, Mail, MapPin, Menu, Phone, X } from 'lucide-react'
 import { useSite } from '../context/SiteContext'
 import { mediaUrl } from '../lib/api'
+import SiteBackgroundVideo from './SiteBackgroundVideo'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -41,6 +42,7 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen bg-surface">
+      <SiteBackgroundVideo />
       <div className="noise" />
       <ScrollProgress />
       <ScrollToTop />
@@ -112,13 +114,13 @@ export default function Layout() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-          className="min-h-[70vh]"
+          className="relative z-10 min-h-[70vh]"
         >
           <Outlet />
         </motion.main>
       </AnimatePresence>
 
-      <footer className="bg-plum-900 py-14 text-brand-100">
+      <footer className="relative z-10 bg-plum-900 py-14 text-brand-100">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-4 lg:px-10">
           <div>
             <div className="flex items-center gap-3">
