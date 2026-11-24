@@ -4,8 +4,10 @@ import {
   AdvancedJson,
   Field,
   Hint,
+  ImageField,
   Input,
   Panel,
+  Repeatable,
   Select,
   Textarea,
   Toggle,
@@ -125,14 +127,49 @@ export default function ContentForm({ type, value, onSave, saving }) {
       )}
 
       <Panel
+        title="Görsel galerisi"
+        hint="Projeler, hizmetler ve haberler için birden fazla görsel ekleyin."
+        description="Görseller detay sayfasında yatay kaydırmalı olarak gösterilir. Sıra numarası küçük olan önce gelir."
+      >
+        <Repeatable
+          label="Galeri görselleri"
+          hint="Medya paneline yükleyebilir veya /uploads/... yolunu yazabilirsiniz."
+          value={item.gallery || []}
+          onChange={(gallery) => setItem({ ...item, gallery })}
+          create={() => ({ src: '', alt: '', order: (item.gallery?.length || 0) + 1 })}
+          addLabel="Görsel ekle"
+        >
+          {(image, patch) => (
+            <>
+              <ImageField
+                label="Galeri görseli"
+                hint="JPEG, PNG, WebP, AVIF veya GIF; en fazla 5 MB."
+                value={image.src || ''}
+                onChange={(src) => patch({ src })}
+              />
+              <Field label="Görsel açıklaması" hint="Kaydırmalı galeride alt yazı ve erişilebilirlik için.">
+                <Input value={image.alt || ''} onChange={(e) => patch({ alt: e.target.value })} />
+              </Field>
+              <Field label="Sıra" hint="Küçük numara önce görünür.">
+                <Input type="number" value={image.order || 0} onChange={(e) => patch({ order: Number(e.target.value) })} />
+              </Field>
+            </>
+          )}
+        </Repeatable>
+      </Panel>
+
+      <Panel
         title="Görsel ve yayın"
         hint="Kapak görseli medya sayfasından yüklenir; yayın durumu içeriğin görünürlüğünü belirler."
         description="Görsel yoksa otomatik soyut yer tutucu gösterilir."
       >
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Kapak görseli yolu" hint="Örn. /uploads/foto.jpg">
-            <Input value={item.cover?.src || ''} onChange={(e) => setItem({ ...item, cover: { ...item.cover, src: e.target.value } })} />
-          </Field>
+          <ImageField
+            label="Kapak görseli"
+            hint="Medya paneline yükleyebilir veya /uploads/... yolunu yazabilirsiniz."
+            value={item.cover?.src || ''}
+            onChange={(src) => setItem({ ...item, cover: { ...item.cover, src } })}
+          />
           <Field label="Görsel açıklaması" hint="Erişilebilirlik ve SEO için kısa açıklama.">
             <Input value={item.cover?.alt || ''} onChange={(e) => setItem({ ...item, cover: { ...item.cover, alt: e.target.value } })} />
           </Field>

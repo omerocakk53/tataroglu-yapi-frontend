@@ -1,5 +1,6 @@
+import { useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useApi } from '../hooks/useApi'
 import { mediaUrl } from '../lib/api'
 import { PageLoading } from '../components/LoadingScreen'
@@ -10,6 +11,72 @@ const config = {
   project: { endpoint: '/projects', back: '/projelerimiz', backLabel: 'Tüm projeler', label: 'PROJE' },
   service: { endpoint: '/services', back: '/hizmetlerimiz', backLabel: 'Tüm hizmetler', label: 'HİZMET' },
   article: { endpoint: '/news', back: '/haberler', backLabel: 'Tüm haberler', label: 'HABER' },
+}
+
+function ProjectGallery({ images = [], title = '' }) {
+  const trackRef = useRef(null)
+  const items = (Array.isArray(images) ? images : [])
+    .filter((image) => image?.src)
+    .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0))
+
+  if (!items.length) return null
+
+  const scroll = (direction) => {
+    const track = trackRef.current
+    if (!track) return
+    track.scrollBy({
+      left: direction * Math.max(240, track.clientWidth * 0.8),
+      behavior: 'smooth',
+    })
+  }
+
+  return (
+    <section className="mb-12 -mx-5 lg:-mx-10" aria-label="Görsel galerisi">
+      <div className="mb-4 flex items-center justify-between gap-4 px-5 lg:px-10">
+        <div>
+          <p className="section-kicker">GÖRSEL GALERİSİ</p>
+          <p className="mt-1 text-xs text-plum-700">{items.length} görsel · yatay kaydırın</p>
+        </div>
+        <div className="flex shrink-0 gap-2">
+          <button
+            type="button"
+            onClick={() => scroll(-1)}
+            aria-label="Önceki görsel"
+            className="rounded-sm border border-line bg-white p-2 text-brand-700 transition hover:border-brand-300 hover:bg-brand-50"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scroll(1)}
+            aria-label="Sonraki görsel"
+            className="rounded-sm border border-line bg-white p-2 text-brand-700 transition hover:border-brand-300 hover:bg-brand-50"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+      <div
+        ref={trackRef}
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 lg:px-10"
+      >
+        {items.map((image, index) => (
+          <figure
+            key={`${image.src}-${index}`}
+            className="w-[78vw] max-w-3xl shrink-0 snap-start sm:w-[52vw] lg:w-[34rem]"
+          >
+            <img
+              src={mediaUrl(image.src)}
+              alt={image.alt || `${title} görsel ${index + 1}`}
+              loading="lazy"
+              className="h-72 w-full rounded-sm bg-surface object-cover sm:h-96"
+            />
+            {image.alt && <figcaption className="mt-2 text-xs text-plum-700">{image.alt}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </section>
+  )
 }
 
 export default function DetailPage({ type }) {
@@ -49,6 +116,7 @@ export default function DetailPage({ type }) {
             className="mb-12 w-full rounded-sm object-cover"
           />
         )}
+        <ProjectGallery images={item.gallery} title={item.title} />
         {chips.length > 0 && (
           <div className="mb-12 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2">
             {chips.map(([key, value]) => (
