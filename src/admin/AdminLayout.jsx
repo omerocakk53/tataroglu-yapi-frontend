@@ -1,0 +1,129 @@
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import {
+  Award,
+  Building2,
+  FileText,
+  Image,
+  LayoutDashboard,
+  Newspaper,
+  Settings,
+  Wrench,
+} from 'lucide-react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+
+const navigation = [
+  { to: '/admin', label: 'Genel Bakış', icon: LayoutDashboard, end: true },
+  { to: '/admin/pages', label: 'Sayfalar', icon: FileText },
+  { to: '/admin/projects', label: 'Projeler', icon: Building2 },
+  { to: '/admin/services', label: 'Hizmetler', icon: Wrench },
+  { to: '/admin/news', label: 'Haberler', icon: Newspaper },
+  { to: '/admin/references', label: 'Referanslar', icon: Award },
+  { to: '/admin/media', label: 'Medya', icon: Image },
+  { to: '/admin/settings', label: 'Site Ayarları', icon: Settings },
+]
+
+export default function AdminLayout() {
+  const location = useLocation()
+  const [key, setKey] = useState(() => localStorage.getItem('adminKey') || 'local-dev-key')
+  const [saved, setSaved] = useState(false)
+
+  const saveKey = () => {
+    localStorage.setItem('adminKey', key)
+    setSaved(true)
+    window.setTimeout(() => setSaved(false), 1600)
+  }
+
+  return (
+    <div className="flex min-h-screen bg-surface">
+      <aside className="hidden w-64 shrink-0 flex-col bg-plum-900 text-brand-100 lg:flex">
+        <div className="flex items-center gap-3 border-b border-white/10 px-6 py-6">
+          <img className="h-10 w-10 rounded-full object-cover" src="/assets/logo.jpg" alt="" />
+          <div>
+            <p className="font-display text-sm font-extrabold text-white">TATAROĞLU YAPI</p>
+            <p className="text-[10px] tracking-[0.25em] text-brand-300">YÖNETİM PANELİ</p>
+          </div>
+        </div>
+        <nav className="flex-1 space-y-1 px-3 py-6">
+          {navigation.map(({ to, label, icon: Icon, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              className={({ isActive }) =>
+                `flex items-center gap-3 rounded-sm px-3 py-2.5 text-sm transition ${
+                  isActive ? 'bg-brand-700 text-white' : 'hover:bg-white/5 hover:text-white'
+                }`
+              }
+            >
+              <Icon className="h-4 w-4" /> {label}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="border-t border-white/10 px-6 py-5 text-xs">
+          <Link to="/" className="text-brand-300 hover:text-white">
+            ← Siteyi görüntüle
+          </Link>
+          <p className="mt-2 text-brand-100/50">v0.2 · API entegre</p>
+        </div>
+      </aside>
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-30 flex flex-wrap items-center gap-4 border-b border-line bg-white px-5 py-4 lg:px-10">
+          <div className="lg:hidden">
+            <Link to="/" className="font-display text-sm font-bold text-plum-900">
+              ← Site
+            </Link>
+          </div>
+          <div className="ml-auto flex items-center gap-2">
+            <label className="text-xs font-semibold text-plum-700" htmlFor="adminKey">
+              API Anahtarı
+            </label>
+            <input
+              id="adminKey"
+              type="password"
+              value={key}
+              onChange={(event) => setKey(event.target.value)}
+              className="w-40 rounded-sm border border-line px-3 py-2 text-sm outline-none focus:border-brand-700"
+            />
+            <button
+              onClick={saveKey}
+              className="rounded-sm bg-brand-700 px-3 py-2 text-xs font-semibold text-white hover:bg-brand-800"
+            >
+              {saved ? 'Kaydedildi' : 'Kaydet'}
+            </button>
+          </div>
+        </header>
+
+        <div className="flex gap-2 overflow-x-auto border-b border-line bg-white px-5 py-3 lg:hidden">
+          {navigation.map(({ to, label, icon: Icon }) => (
+            <NavLink
+              key={to}
+              to={to}
+              className={({ isActive }) =>
+                `inline-flex shrink-0 items-center gap-2 rounded-sm px-3 py-2 text-xs ${
+                  isActive ? 'bg-brand-700 text-white' : 'bg-surface text-plum-700'
+                }`
+              }
+            >
+              <Icon className="h-3 w-3" /> {label}
+            </NavLink>
+          ))}
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.25 }}
+            className="mx-auto w-full max-w-7xl flex-1 px-5 py-8 lg:px-10 lg:py-12"
+          >
+            <Outlet />
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  )
+}
