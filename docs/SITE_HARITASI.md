@@ -1,7 +1,7 @@
 # Tataroğlu Yapı — Web Sitesi Ön Hazırlık & Site Haritası
 
-> Sürüm: v1.1 · Tarih: 24.11.2026 · Durum: Kararlar onaylandı, içerik detayları bekleniyor
-> Kaynak: @tatarogluyapi Instagram profili + sektör örnekleri (Tulpar Global, Doğuş İnşaat, Salman Construction, İLK Construction, Firat Projects, Şafak Doğuş, Nur-Ak, Trust Construction)
+> Sürüm: v1.2 · Tarih: 24.11.2026 · Durum: Instagram bağlantısı kaldırıldı, tasarım yeniden kurgulandı
+> Kaynak: Sektör örnekleri (Tulpar Global, Doğuş İnşaat, Salman Construction, İLK Construction, Firat Projects, Şafak Doğuş, Nur-Ak, Trust Construction, Şener Gayrimenkul) + kullanıcı doğrulaması
 
 ---
 
@@ -18,12 +18,11 @@
 
 ## 1. Araştırma Özeti
 
-### Tataroğlu Yapı'nın mevcut dijital izi
+### Tataroğlu Yapı hakkında doğrulanan bilgiler
 
-- **Instagram:** [@tatarogluyapi](https://www.instagram.com/tatarogluyapi/) — 1.201 takipçi.
-- **Biyografi:** “Tataroğlu Grup’un İnşaat sektöründeki alt markasıdır. Kampanyalarımız: **Mustafapaşa 1**, **Çayırova 1**.”
-- Kullanıcı doğrulamasına göre bu iki isim **gerçek inşaat projeleridir**; satış ilanı olarak değil, proje tanıtım sayfası olarak kurgulanır. Instagram'da “kampanya” kelimesi kullanılsa da site dilinde **“Projelerimiz”** terimi tutarlı şekilde kullanılacak.
-- Marka, teknoloji toptan ticareti yapan `tataroglugrup.com.tr` ile bağlantılı değildir. Biyografide geçen “Tataroğlu Grup” ifadesi netleşirse Hakkımızda metnine eklenebilir; şimdilik kurumsal metinde **Tataroğlu Yapı** kimliği öne çıkar.
+- **Marka:** Tataroğlu Yapı; `tataroglugrup.com.tr` ile ilgili olmayan bağımsız kurumsal kimlik.
+- **Projeler:** Mustafapaşa 1 ve Çayırova 1, kullanıcı doğrulamasına göre **gerçek inşaat projeleridir**; satış ilanı değil, proje tanıtımı olarak kurgulanır.
+- **Sosyal medya:** Site artık Instagram akışına, highlight kapaklarına veya gönderi gömmlerine bağlı değildir. İçerik yalnızca kullanıcıdan gelecek doğrulanmış verilerle beslenir.
 
 > Not: İnternette “Tataroğlu İnşaat” adıyla farklı firmalar da çıkıyor (1967 kuruluşlu Manisa/Denizli firması, Avcılar/Kadıköy adresleri vb.). Bunların bu siteyle ilgisi **doğrulanmadı**; kuruluş yılı ve geçmiş projeler sizden gelecek bilgilerle eklenecek.
 
@@ -129,7 +128,7 @@ ANA SAYFA  (/)
 7. **Sürecimiz** — 5 adımlı yatay akış.
 8. **Neden Tataroğlu Yapı?** — Zamanında teslim, kalite, şeffaflık, güvenli şantiye.
 9. **Referanslar** — Logo şeridi.
-10. **Instagram / Haberler** — Son proje gönderileri veya haber kartları.
+10. **Haberler** — Proje ve şantiye haberleri (Instagram gömmesi yok).
 11. **CTA + Footer** — Telefon/WhatsApp, adres, hızlı linkler, yasal bağlantılar.
 
 ### 3.2 Hakkımızda (`/hakkimizda`)
@@ -168,7 +167,7 @@ ANA SAYFA  (/)
 
 ### 3.7 Haberler (`/haberler`)
 
-- Proje lansmanları, şantiye haberleri, sektör duyuruları; detay sayfası + Instagram gönderisi gömme.
+- Proje lansmanları, şantiye haberleri, sektör duyuruları; her haberin kendi detay sayfası.
 
 ### 3.8 İletişim (`/iletisim`)
 
@@ -189,7 +188,6 @@ ANA SAYFA  (/)
 - `sitemap.xml`, `robots.txt`, canonical etiketleri, breadcrumb.
 - `schema.org` işaretlemesi: `Organization`/`LocalBusiness` ve proje sayfaları için `Article`/`CreativeWork`.
 - Google Search Console + Analytics kurulumu.
-- Instagram akışı doğrudan ağır embed yerine hafif bir çözümle (gönderi kartları / API) entegre edilmeli.
 - Tüm fotoğrafların kullanım izni ve yüksek çözünürlüklü kaynağı (drone dahil) hazırlanmalı.
 
 ---
@@ -209,8 +207,7 @@ ANA SAYFA  (/)
 1. **Mustafapaşa 1 ve Çayırova 1 detayları:** Şehir/ilçe, toplam alan (m²), kaç birim/bina, başlangıç ve bitiş tarihi, şu anki durum (yüzde kaç tamamlandı), müşteri/ işveren (paylaşılabilirse), satışa yönelik mi yoksa işveren için mi yapılıyor?
 2. **Kurumsal bilgiler:** Kuruluş yılı, tamamlanan proje sayısı, toplam inşaat alanı, ekip büyüklüğü, adres, telefon, e-posta, çalışma saatleri.
 3. **Marka varlıkları:** Logo (vektör: SVG/AI/PDF), renk paleti, font, fotoğraf/drone arşivi, kurucu/yönetici fotoğrafı.
-4. **Instagram biyografisindeki “Tataroğlu Grup” ifadesi:** Hakkımızda sayfasında bahsedilmeli mi, yoksa metinden çıkarılmalı mı?
-5. **Referanslar:** Paylaşılabilir çözüm ortağı/tedarikçi logo ve sertifikalar var mı?
-6. **İletişim tercihi:** Form gelen talepler hangi e-posta/telefona iletilsin? WhatsApp numarası ayrı mı?
+4. **Referanslar:** Paylaşılabilir çözüm ortağı/tedarikçi logo ve sertifikalar var mı?
+5. **İletişim tercihi:** Form gelen talepler hangi e-posta/telefona iletilsin? WhatsApp numarası ayrı mı?
 
 > Bu bilgiler geldiğinde site haritası kesinleşir ve wireframe aşamasına geçilebilir.

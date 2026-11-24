@@ -1,6 +1,6 @@
 # Tataroğlu Yapı — Renk Paleti
 
-> Kaynak: `public/assets/logo.jpg` — kullanıcı tarafından sağlanan **683×683 px** orijinal Instagram logosu
+> Kaynak: `public/assets/logo.jpg` — kullanıcı tarafından sağlanan **683×683 px** orijinal logo dosyası
 > Analiz tarihi: 24.11.2026 · Yöntem: Pillow renk kuantizasyonu + HSV + WCAG kontrast hesabı
 
 ## 1. Logodan çıkarılan renkler (683 px)

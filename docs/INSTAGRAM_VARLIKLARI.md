@@ -1,5 +1,6 @@
-# Instagram'dan Çekilen Bilgiler ve Varlıklar
+# ARŞİV — Instagram'dan Çekilen Bilgiler ve Varlıklar
 
+> Bu doküman yalnızca kayıt amaçlıdır; site artık Instagram'a bağlı değildir. Aktif tasarım için `TASARIM_ARASTIRMASI.md` dosyasına bakın.
 > Çıkarma tarihi: 24.11.2026
 > Kaynak: https://www.instagram.com/tatarogluyapi/
 

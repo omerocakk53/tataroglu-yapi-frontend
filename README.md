@@ -13,5 +13,7 @@ http://localhost:5173
 
 ## Notlar
 
-- UI kütüphaneleri (ziyaretçi yüzü + admin dashboard) araştırma sonrası eklenecek.
-- `/api` istekleri `vite.config.js` üzerinden `http://localhost:5000`'a proxy edilir.
+- Arayüz: Tailwind CSS v4 + `lucide-react` ikonları; tasarım referansı [`docs/TASARIM_ARASTIRMASI.md`](./docs/TASARIM_ARASTIRMASI.md).
+- Renk token'ları `src/index.css` içinde `@theme` bloğunda tanımlı.
+- Site Instagram akışına/görsellerine bağlı değildir; tek marka görseli `public/assets/logo.jpg`.
+- `/api` istekleri `vite.config.js` üzerinden `http://localhost:3001`'e proxy edilir.
