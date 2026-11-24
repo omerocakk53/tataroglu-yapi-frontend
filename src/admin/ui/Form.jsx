@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowDown, ArrowUp, Info, Plus, Trash2, Upload } from 'lucide-react'
-import { API_BASE } from '../../lib/api'
+import { API_BASE, mediaUrl } from '../../lib/api'
 
 export const inputClass =
   'w-full rounded-sm border border-line bg-white px-3 py-2.5 text-sm text-plum-900 outline-none transition focus:border-brand-700 focus:ring-1 focus:ring-brand-100'
@@ -71,7 +71,7 @@ export function ImageField({ label, hint, value = '', onChange }) {
     <Field label={label} hint={hint}>
       {value && (
         <div className="mb-2 flex items-center gap-3 rounded-sm bg-surface p-2">
-          <img src={value} alt="Seçili görsel" className="h-12 w-16 rounded-sm object-cover" />
+          <img src={mediaUrl(value)} alt="Seçili görsel" className="h-12 w-16 rounded-sm object-cover" />
           <span className="truncate font-mono text-[11px] text-plum-700">{value}</span>
         </div>
       )}

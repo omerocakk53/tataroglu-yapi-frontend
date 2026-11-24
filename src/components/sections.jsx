@@ -10,6 +10,7 @@ import {
   Ruler,
 } from 'lucide-react'
 import { useApi } from '../hooks/useApi'
+import { mediaUrl } from '../lib/api'
 import { RichText } from './RichText'
 
 const icons = { House, Building2, RefreshCcw, KeyRound, ClipboardList, Ruler }
@@ -293,7 +294,7 @@ function ProjectCard({ item }) {
     <Link to={`/projelerimiz/${item.slug}`} className="group overflow-hidden rounded-sm border border-line bg-white transition hover:border-brand-300">
       <div className={`relative h-52 ${item.cover ? '' : 'art-1'}`}>
         {item.cover?.src ? (
-          <img src={item.cover.src} alt={item.cover.alt || item.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+          <img src={mediaUrl(item.cover.src)} alt={item.cover.alt || item.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
         ) : (
           <div className="absolute inset-0 bg-[repeating-linear-gradient(45deg,transparent,transparent_18px,rgba(255,255,255,.08)_18px,rgba(255,255,255,.08)_19px)]" />
         )}

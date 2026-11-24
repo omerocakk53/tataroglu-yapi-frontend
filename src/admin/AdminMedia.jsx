@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Image as ImageIcon, Upload } from 'lucide-react'
 import { useApi } from '../hooks/useApi'
-import { API_BASE } from '../lib/api'
+import { API_BASE, mediaUrl } from '../lib/api'
 import { Field } from './ui/Form'
 
 export default function AdminMedia() {
@@ -41,7 +41,8 @@ export default function AdminMedia() {
       <h1 className="section-title mt-4 text-4xl text-plum-900">Medya</h1>
       <p className="mt-3 text-plum-700">
         Yüklenen görseller yerel <code className="rounded bg-brand-50 px-1">api/uploads</code> klasöründe tutulur ve{' '}
-        <code className="rounded bg-brand-50 px-1">/uploads</code> üzerinden sunulur.
+        <code className="rounded bg-brand-50 px-1">/uploads</code>, <code className="rounded bg-brand-50 px-1">/media</code> ve{' '}
+        <code className="rounded bg-brand-50 px-1">/api/media</code> üzerinden sunulur.
       </p>
 
       <section className="mt-8 rounded-sm border border-line bg-white p-6">
@@ -80,7 +81,7 @@ export default function AdminMedia() {
         <div className="mt-8 grid gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {data.map((item) => (
             <div key={item.name} className="overflow-hidden rounded-sm border border-line bg-white">
-              <img src={item.url} alt={item.name} className="h-40 w-full object-cover" />
+              <img src={mediaUrl(item.url)} alt={item.name} className="h-40 w-full object-cover" />
               <div className="p-3">
                 <p className="truncate text-xs font-semibold text-plum-900">{item.name}</p>
                 <p className="mt-1 font-mono text-[10px] text-brand-700">{item.url}</p>

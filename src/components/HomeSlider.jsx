@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { RichText } from './RichText'
+import { mediaUrl } from '../lib/api'
 
 function SmartLink({ href, children, className }) {
   if (!href) return <span className={className}>{children}</span>
@@ -131,7 +132,7 @@ export default function HomeSlider({ items = [], interval = 6500, videoSrc = '/a
       {slide.src && (
         <div
           className="absolute inset-0 -z-10 bg-cover bg-center opacity-45 mix-blend-luminosity"
-          style={{ backgroundImage: `url("${slide.src}")` }}
+          style={{ backgroundImage: `url("${mediaUrl(slide.src)}")` }}
           role="img"
           aria-label={slide.alt || ''}
         />

@@ -10,6 +10,7 @@ import {
   Textarea,
   Toggle,
 } from './ui/Form'
+import { mediaUrl } from '../lib/api'
 
 export default function SiteSettingsForm({ value, onSave, saving }) {
   const [site, setSite] = useState(() => structuredClone(value))
@@ -51,7 +52,7 @@ export default function SiteSettingsForm({ value, onSave, saving }) {
         </div>
         {site.logo && (
           <div className="flex items-center gap-4 rounded-sm bg-surface p-4">
-            <img src={site.logo} alt="Logo önizleme" className="h-14 w-14 rounded-full object-cover" />
+            <img src={mediaUrl(site.logo)} alt="Logo önizleme" className="h-14 w-14 rounded-full object-cover" />
             <span className="text-xs text-plum-700">Logo önizlemesi</span>
           </div>
         )}

@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, Mail, MapPin, Menu, Phone, X } from 'lucide-react'
 import { useSite } from '../context/SiteContext'
+import { mediaUrl } from '../lib/api'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -47,7 +48,7 @@ export default function Layout() {
       <header className="sticky top-0 z-40 border-b border-line/70 bg-surface/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center gap-5 px-5 py-4 lg:px-10">
           <Link to="/" className="flex items-center gap-3">
-            <img className="h-11 w-11 rounded-full object-cover" src={site.logo || '/assets/logo.jpg'} alt="" />
+            <img className="h-11 w-11 rounded-full object-cover" src={mediaUrl(site.logo || '/assets/logo.jpg')} alt="" />
             <span className="font-display text-sm font-extrabold tracking-tight text-plum-900 sm:text-base">
               {site.brand || 'TATAROĞLU YAPI'}
             </span>
@@ -121,7 +122,7 @@ export default function Layout() {
         <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-4 lg:px-10">
           <div>
             <div className="flex items-center gap-3">
-              <img className="h-10 w-10 rounded-full object-cover" src={site.logo || '/assets/logo.jpg'} alt="" />
+              <img className="h-10 w-10 rounded-full object-cover" src={mediaUrl(site.logo || '/assets/logo.jpg')} alt="" />
               <span className="font-display font-extrabold text-white">{site.brand}</span>
             </div>
             <p className="mt-5 max-w-xs text-sm leading-relaxed">{site.footer?.description}</p>

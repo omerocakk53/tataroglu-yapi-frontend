@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { useApi } from '../hooks/useApi'
+import { mediaUrl } from '../lib/api'
 import { PageLoading } from '../components/LoadingScreen'
 import { RichText } from '../components/RichText'
 import NotFound from './NotFound'
@@ -43,7 +44,7 @@ export default function DetailPage({ type }) {
       <section className="mx-auto max-w-4xl px-5 py-20 lg:px-10 lg:py-28">
         {item.cover?.src && (
           <img
-            src={item.cover.src}
+            src={mediaUrl(item.cover.src)}
             alt={item.cover.alt || item.title}
             className="mb-12 w-full rounded-sm object-cover"
           />
