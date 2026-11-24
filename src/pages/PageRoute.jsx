@@ -5,6 +5,7 @@ import { PageLoading } from '../components/LoadingScreen'
 import { RichText } from '../components/RichText'
 import { Ctas, SectionRenderer } from '../components/sections'
 import HomeSlider from '../components/HomeSlider'
+import Reveal from '../components/Reveal'
 import { useSite } from '../context/SiteContext'
 import NotFound from './NotFound'
 
@@ -31,16 +32,18 @@ export default function PageRoute({ slug: fixedSlug }) {
           <div className="blueprint-ring bottom-[-12rem] right-[-6rem] h-[34rem] w-[34rem]" />
           <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 lg:grid-cols-12 lg:px-10 lg:py-32">
             <div className="relative z-10 lg:col-span-8">
-              {hero.kicker && <p className="section-kicker on-dark mb-6">{hero.kicker}</p>}
-              <h1 className="section-title text-5xl sm:text-6xl lg:text-7xl">
-                <RichText text={hero.title || page.title} />
-              </h1>
-              {hero.lead && (
-                <p className="mt-8 max-w-2xl text-base leading-relaxed text-brand-100 sm:text-lg">
-                  {hero.lead}
-                </p>
-              )}
-              <Ctas ctas={hero.ctas} dark />
+              <Reveal direction="up">
+                {hero.kicker && <p className="section-kicker on-dark mb-6">{hero.kicker}</p>}
+                <h1 className="section-title text-5xl sm:text-6xl lg:text-7xl">
+                  <RichText text={hero.title || page.title} />
+                </h1>
+                {hero.lead && (
+                  <p className="mt-8 max-w-2xl text-base leading-relaxed text-brand-100 sm:text-lg">
+                    {hero.lead}
+                  </p>
+                )}
+                <Ctas ctas={hero.ctas} dark />
+              </Reveal>
             </div>
             <div className="relative hidden lg:col-span-4 lg:block">
               <div className="blueprint-ring left-6 top-6 h-64 w-64" />
@@ -58,7 +61,9 @@ export default function PageRoute({ slug: fixedSlug }) {
       )}
 
       {page.sections?.map((section, index) => (
-        <SectionRenderer key={section._id || index} section={section} />
+        <Reveal key={section._id || index} direction={index % 2 === 0 ? 'left' : 'right'}>
+          <SectionRenderer section={section} />
+        </Reveal>
       ))}
     </>
   )

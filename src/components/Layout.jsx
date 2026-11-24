@@ -5,6 +5,7 @@ import { ArrowUpRight, Mail, MapPin, Menu, Phone, X } from 'lucide-react'
 import { useSite } from '../context/SiteContext'
 import { mediaUrl } from '../lib/api'
 import SiteBackgroundVideo from './SiteBackgroundVideo'
+import ScrollAmbient from './ScrollAmbient'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -41,8 +42,9 @@ export default function Layout() {
   }, [location.pathname])
 
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="min-h-screen overflow-x-hidden bg-surface">
       <SiteBackgroundVideo />
+      <ScrollAmbient />
       <div className="noise" />
       <ScrollProgress />
       <ScrollToTop />
@@ -110,10 +112,10 @@ export default function Layout() {
       <AnimatePresence mode="wait">
         <motion.main
           key={location.pathname}
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          exit={{ opacity: 0, y: -8, filter: 'blur(4px)' }}
+          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
           className="relative z-10 min-h-[70vh]"
         >
           <Outlet />

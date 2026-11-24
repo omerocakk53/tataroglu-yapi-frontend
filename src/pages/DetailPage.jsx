@@ -5,6 +5,7 @@ import { useApi } from '../hooks/useApi'
 import { mediaUrl } from '../lib/api'
 import { PageLoading } from '../components/LoadingScreen'
 import { RichText } from '../components/RichText'
+import Reveal from '../components/Reveal'
 import NotFound from './NotFound'
 
 const config = {
@@ -97,6 +98,7 @@ export default function DetailPage({ type }) {
       <section className="blueprint relative overflow-hidden bg-plum-900 text-white">
         <div className="blueprint-ring left-[-6rem] top-[-10rem] h-[28rem] w-[28rem]" />
         <div className="mx-auto max-w-7xl px-5 py-24 lg:px-10 lg:py-32">
+          <Reveal direction="up">
           <Link to={settings.back} className="inline-flex items-center gap-2 text-sm text-brand-100 hover:text-white">
             <ArrowLeft className="h-4 w-4" /> {settings.backLabel}
           </Link>
@@ -105,10 +107,12 @@ export default function DetailPage({ type }) {
             <RichText text={item.title} />
           </h1>
           {item.summary && <p className="mt-7 max-w-2xl text-lg text-brand-100">{item.summary}</p>}
+          </Reveal>
         </div>
       </section>
 
       <section className="mx-auto max-w-4xl px-5 py-20 lg:px-10 lg:py-28">
+        <Reveal direction="left">
         {item.cover?.src && (
           <img
             src={mediaUrl(item.cover.src)}
@@ -117,6 +121,8 @@ export default function DetailPage({ type }) {
           />
         )}
         <ProjectGallery images={item.gallery} title={item.title} />
+        </Reveal>
+        <Reveal direction="right">
         {chips.length > 0 && (
           <div className="mb-12 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2">
             {chips.map(([key, value]) => (
@@ -141,6 +147,7 @@ export default function DetailPage({ type }) {
         >
           Bu konuda görüşmek için iletişime geçin <ArrowUpRight className="h-4 w-4" />
         </Link>
+        </Reveal>
       </section>
     </>
   )
