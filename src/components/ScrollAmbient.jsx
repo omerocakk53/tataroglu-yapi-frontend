@@ -6,9 +6,6 @@ export default function ScrollAmbient() {
   const glowRef = useRef(null)
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduceMotion) return undefined
-
     let frame = 0
     const update = () => {
       if (frame) return

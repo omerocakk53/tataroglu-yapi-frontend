@@ -17,7 +17,6 @@ function SmartLink({ href, children, className }) {
 export default function HomeSlider({ items = [], interval = 6500 }) {
   const site = useSite()
   const [active, setActive] = useState(0)
-  const [reduced, setReduced] = useState(false)
   const stepMs = Math.max(2500, Number(interval) || 6500)
 
   const slides = useMemo(
@@ -26,14 +25,6 @@ export default function HomeSlider({ items = [], interval = 6500 }) {
       .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)),
     [items],
   )
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const sync = () => setReduced(media.matches)
-    sync()
-    media.addEventListener?.('change', sync)
-    return () => media.removeEventListener?.('change', sync)
-  }, [])
 
   useEffect(() => {
     if (active >= slides.length) setActive(0)
@@ -50,7 +41,7 @@ export default function HomeSlider({ items = [], interval = 6500 }) {
 
   if (!slides.length) return null
   const slide = slides[active] || slides[0]
-  const motionDuration = reduced ? 0 : 0.42
+  const motionDuration = 0.42
 
   const go = (direction) => {
     setActive((current) => (current + direction + slides.length) % slides.length)
@@ -71,7 +62,7 @@ export default function HomeSlider({ items = [], interval = 6500 }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.22 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: reduced ? 0 : 0.6 }}
+            transition={{ duration: 0.6 }}
             role="img"
             aria-label={slide.alt || ''}
           />
@@ -84,9 +75,9 @@ export default function HomeSlider({ items = [], interval = 6500 }) {
           <motion.div
             key={active}
             className="grid gap-10 lg:col-span-12 lg:grid-cols-12 lg:items-center"
-            initial={{ opacity: 0, y: reduced ? 0 : 18 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: reduced ? 0 : -12 }}
+            exit={{ opacity: 0, y: -12 }}
             transition={{ duration: motionDuration, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="relative z-10 lg:col-span-7">

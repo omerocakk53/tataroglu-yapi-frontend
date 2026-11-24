@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
 // Site genelinde, içeriklerin arkasında çok soluk bir video katmanı.
 // Kaydırma konumu videonun zaman çizelgesine bağlanır; böylece bölüm
@@ -7,15 +7,6 @@ export default function SiteBackgroundVideo({ src = '/assets/home-background.mp4
   const videoRef = useRef(null)
   const frameRef = useRef(0)
   const lastSeekRef = useRef(-1)
-  const [reduced, setReduced] = useState(false)
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const sync = () => setReduced(media.matches)
-    sync()
-    media.addEventListener?.('change', sync)
-    return () => media.removeEventListener?.('change', sync)
-  }, [])
 
   useEffect(() => {
     const video = videoRef.current
@@ -43,19 +34,16 @@ export default function SiteBackgroundVideo({ src = '/assets/home-background.mp4
     }
     const onReady = () => {
       play()
-      if (!reduced) syncScroll()
+      syncScroll()
     }
 
-    // Video her koşulda oynar; reduced-motion yalnızca kaydırma senkronunu kapatır.
     video.addEventListener('loadedmetadata', onReady)
     video.addEventListener('canplay', play)
     video.addEventListener('ended', play)
-    if (!reduced) {
-      window.addEventListener('scroll', syncScroll, { passive: true })
-      window.addEventListener('resize', syncScroll)
-    }
+    window.addEventListener('scroll', syncScroll, { passive: true })
+    window.addEventListener('resize', syncScroll)
     play()
-    if (!reduced) syncScroll()
+    syncScroll()
 
     return () => {
       video.removeEventListener('loadedmetadata', onReady)
@@ -66,7 +54,7 @@ export default function SiteBackgroundVideo({ src = '/assets/home-background.mp4
       if (frameRef.current) window.cancelAnimationFrame(frameRef.current)
       video.pause()
     }
-  }, [reduced, src])
+  }, [src])
 
   if (!src) return null
 
