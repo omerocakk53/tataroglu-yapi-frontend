@@ -25,7 +25,7 @@ npm run dev
 
 - Tüm metin ve bölüm sırası API'den gelir; frontend'de sabit içerik yoktur.
 - Açılışta full-screen loading, sayfa geçişlerinde `motion` animasyonu, veri yüklenirken skeleton ekranı vardır.
-- Admin panelinde sayfalar, projeler, hizmetler, haberler, referanslar, site ayarları ve medya JSON/CRUD ile yönetilir.
+- Admin panelinde sayfalar, projeler, hizmetler, haberler, referanslar, site ayarları ve medya alan bazlı formlarla yönetilir; her alanın hover açıklaması vardır. Ham JSON düzenleyici yalnızca "Gelişmiş" bölümünde yedek olarak durur.
 - Admin modülleri lazy-load edilir; public ilk yük ağır dashboard kütüphanelerini indirmez.
 - Site Instagram akışına/görsellerine bağlı değildir; tek marka görseli `public/assets/logo.jpg`.
 - Tasarım referansı: [`docs/TASARIM_ARASTIRMASI.md`](./docs/TASARIM_ARASTIRMASI.md)

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Image as ImageIcon, Upload } from 'lucide-react'
 import { useApi } from '../hooks/useApi'
 import { API_BASE } from '../lib/api'
+import { Field } from './ui/Form'
 
 export default function AdminMedia() {
   const { data, loading, error, refetch } = useApi('/uploads')
@@ -45,21 +46,23 @@ export default function AdminMedia() {
 
       <section className="mt-8 rounded-sm border border-line bg-white p-6">
         <div className="flex flex-wrap items-end gap-4">
-          <div>
-            <label className="text-sm font-semibold text-plum-900" htmlFor="mediaFile">
-              Görsel seç
-            </label>
+          <Field
+            label="Görsel seç"
+            hint="JPEG, PNG, WebP, AVIF veya GIF; en fazla 5 MB."
+            className="min-w-64 flex-1"
+          >
             <input
               id="mediaFile"
               type="file"
               accept="image/*"
               onChange={(event) => setFile(event.target.files?.[0] || null)}
-              className="mt-2 block text-sm text-plum-700"
+              className="block w-full text-sm text-plum-700"
             />
-          </div>
+          </Field>
           <button
             onClick={upload}
             disabled={!file || uploading}
+            title="Seçilen görseli API uploads klasörüne yükle"
             className="inline-flex items-center gap-2 rounded-sm bg-brand-700 px-5 py-3 text-sm font-semibold text-white disabled:opacity-60"
           >
             <Upload className="h-4 w-4" /> {uploading ? 'Yükleniyor…' : 'Yükle'}

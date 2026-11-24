@@ -1,11 +1,18 @@
 import { Link } from 'react-router-dom'
 import { useApi } from '../hooks/useApi'
 import DataTable from './DataTable'
+import { Hint } from './ui/Form'
+
+const hinted = (label, hint) => (
+  <span className="inline-flex items-center gap-1.5">
+    {label} <Hint text={hint} />
+  </span>
+)
 
 const columns = [
   {
     accessorKey: 'title',
-    header: 'Sayfa',
+    header: hinted('Sayfa', 'Sayfa adı ve benzersiz URL anahtarı.'),
     cell: ({ getValue, row }) => (
       <span className="font-semibold text-plum-900">
         {getValue()} <span className="ml-2 text-xs text-plum-700">/{row.original.slug}</span>
@@ -14,14 +21,14 @@ const columns = [
   },
   {
     accessorKey: 'status',
-    header: 'Durum',
+    header: hinted('Durum', 'Taslak sayfalar ziyaretçilere gösterilmez.'),
     cell: ({ getValue }) => (
       <span className={`rounded-sm px-2 py-1 text-xs font-semibold ${getValue() === 'published' ? 'bg-brand-50 text-brand-700' : 'bg-amber-50 text-amber-700'}`}>
         {getValue()}
       </span>
     ),
   },
-  { accessorKey: 'order', header: 'Sıra' },
+  { accessorKey: 'order', header: hinted('Sıra', 'Listelenme sırası; küçük sayı önce gelir.') },
   {
     id: 'actions',
     header: '',

@@ -1,8 +1,9 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { useApi } from '../hooks/useApi'
 import { apiWrite } from '../lib/api'
-import JsonEditor from './JsonEditor'
+import PageForm from './PageForm'
 import { PageLoading } from '../components/LoadingScreen'
 
 function clean(page) {
@@ -13,9 +14,24 @@ function clean(page) {
 export default function AdminPageEditor() {
   const { slug } = useParams()
   const { data, loading, error } = useApi(`/pages/${slug}?status=all`)
+  const [saving, setSaving] = useState(false)
+  const [message, setMessage] = useState('')
 
   if (loading) return <PageLoading />
   if (error) return <p className="text-sm text-red-600">Sayfa yüklenemedi: {error.message}</p>
+
+  const save = async (value) => {
+    setSaving(true)
+    setMessage('')
+    try {
+      await apiWrite(`/pages/${slug}`, { method: 'PUT', body: clean(value) })
+      setMessage('Sayfa kaydedildi.')
+    } catch (saveError) {
+      setMessage(saveError.message)
+    } finally {
+      setSaving(false)
+    }
+  }
 
   return (
     <div>
@@ -26,21 +42,15 @@ export default function AdminPageEditor() {
         <div>
           <p className="section-kicker">SAYFA DÜZENLEYİCİ</p>
           <h1 className="section-title mt-4 text-4xl text-plum-900">{data.title}</h1>
-          <p className="mt-3 text-plum-700">
-            Bölüm tipleri: intro · grid · steps · split · text · stats · cta · collection
-          </p>
+          <p className="mt-3 text-plum-700">Alanları doldurun; site anında API’den güncellenir.</p>
         </div>
-        <Link to={`/${slug}`} className="rounded-sm border border-brand-700 px-5 py-3 text-sm font-semibold text-brand-700">
+        <Link to={`/${slug}`} className="rounded-sm border border-brand-700 px-5 py-3 text-sm font-semibold text-brand-700" title="Yayındaki sayfayı yeni sekmede görüntüle">
           Siteyi görüntüle ↗
         </Link>
       </div>
+      {message && <p className="mt-4 text-sm font-semibold text-brand-700">{message}</p>}
       <div className="mt-8">
-        <JsonEditor
-          value={data}
-          onSave={(value) => apiWrite(`/pages/${slug}`, { method: 'PUT', body: clean(value) })}
-          title="Sayfa içeriği"
-          description="Değişiklikler kaydedildiğinde Site anında API’den okur. Slug değiştirmeyin."
-        />
+        <PageForm value={data} onSave={save} saving={saving} />
       </div>
     </div>
   )

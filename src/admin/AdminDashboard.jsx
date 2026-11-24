@@ -11,19 +11,26 @@ import {
 import { FileText, Image, Newspaper, Wrench } from 'lucide-react'
 import { useApi } from '../hooks/useApi'
 import DataTable from './DataTable'
+import { Hint } from './ui/Form'
+
+const headerWithHint = (label, hint) => (
+  <span className="inline-flex items-center gap-1.5">
+    {label} <Hint text={hint} />
+  </span>
+)
 
 const pageColumns = [
-  { accessorKey: 'title', header: 'Sayfa', cell: ({ getValue, row }) => <span className="font-semibold text-plum-900">{getValue()}<span className="ml-2 text-xs text-plum-700">/{row.original.slug}</span></span> },
+  { accessorKey: 'title', header: headerWithHint('Sayfa', 'Sayfa adı ve URL anahtarı.'), cell: ({ getValue, row }) => <span className="font-semibold text-plum-900">{getValue()}<span className="ml-2 text-xs text-plum-700">/{row.original.slug}</span></span> },
   {
     accessorKey: 'status',
-    header: 'Durum',
+    header: headerWithHint('Durum', 'Yayında veya taslak.'),
     cell: ({ getValue }) => (
       <span className={`rounded-sm px-2 py-1 text-xs font-semibold ${getValue() === 'published' ? 'bg-brand-50 text-brand-700' : 'bg-amber-50 text-amber-700'}`}>
         {getValue()}
       </span>
     ),
   },
-  { accessorKey: 'order', header: 'Sıra' },
+  { accessorKey: 'order', header: headerWithHint('Sıra', 'Menüdeki görünme sırası.') },
   {
     id: 'actions',
     header: '',
@@ -35,11 +42,13 @@ const pageColumns = [
   },
 ]
 
-function Kpi({ icon: Icon, label, value, to }) {
+function Kpi({ icon: Icon, label, value, to, hint }) {
   return (
-    <Link to={to} className="rounded-sm border border-line bg-white p-6 transition hover:border-brand-300">
+    <Link to={to} title={hint} className="rounded-sm border border-line bg-white p-6 transition hover:border-brand-300">
       <div className="flex items-center justify-between">
-        <span className="font-display text-xs tracking-[0.2em] text-brand-700 uppercase">{label}</span>
+        <span className="inline-flex items-center gap-1.5 font-display text-xs tracking-[0.2em] text-brand-700 uppercase">
+          {label} <Hint text={hint} />
+        </span>
         <Icon className="h-5 w-5 text-brand-300" />
       </div>
       <p className="mt-6 font-display text-4xl font-extrabold text-plum-900">{value ?? '—'}</p>
@@ -77,10 +86,10 @@ export default function AdminDashboard() {
       <p className="mt-3 text-plum-700">Tüm site içerikleri MongoDB’den, bu panel üzerinden yönetilir.</p>
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Kpi icon={FileText} label="Sayfa" value={counts.pages} to="/admin/pages" />
-        <Kpi icon={FileText} label="Proje" value={counts.projects} to="/admin/projects" />
-        <Kpi icon={Wrench} label="Hizmet" value={counts.services} to="/admin/services" />
-        <Kpi icon={Newspaper} label="Haber" value={counts.news} to="/admin/news" />
+        <Kpi icon={FileText} label="Sayfa" hint="API'de kayıtlı tüm sayfalar." value={counts.pages} to="/admin/pages" />
+        <Kpi icon={FileText} label="Proje" hint="Yayındaki inşaat projeleri." value={counts.projects} to="/admin/projects" />
+        <Kpi icon={Wrench} label="Hizmet" hint="Hizmet alanlarının sayısı." value={counts.services} to="/admin/services" />
+        <Kpi icon={Newspaper} label="Haber" hint="Yayındaki haber yazıları." value={counts.news} to="/admin/news" />
       </div>
 
       <div className="mt-8 grid gap-6 xl:grid-cols-3">

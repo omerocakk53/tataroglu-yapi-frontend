@@ -13,14 +13,14 @@ import {
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 
 const navigation = [
-  { to: '/admin', label: 'Genel Bakış', icon: LayoutDashboard, end: true },
-  { to: '/admin/pages', label: 'Sayfalar', icon: FileText },
-  { to: '/admin/projects', label: 'Projeler', icon: Building2 },
-  { to: '/admin/services', label: 'Hizmetler', icon: Wrench },
-  { to: '/admin/news', label: 'Haberler', icon: Newspaper },
-  { to: '/admin/references', label: 'Referanslar', icon: Award },
-  { to: '/admin/media', label: 'Medya', icon: Image },
-  { to: '/admin/settings', label: 'Site Ayarları', icon: Settings },
+  { to: '/admin', label: 'Genel Bakış', icon: LayoutDashboard, end: true, hint: 'İçerik sayıları ve genel durum' },
+  { to: '/admin/pages', label: 'Sayfalar', icon: FileText, hint: 'Hero, bölümler ve SEO düzenleme' },
+  { to: '/admin/projects', label: 'Projeler', icon: Building2, hint: 'Proje kayıtlarını yönetme' },
+  { to: '/admin/services', label: 'Hizmetler', icon: Wrench, hint: 'Hizmet alanlarını yönetme' },
+  { to: '/admin/news', label: 'Haberler', icon: Newspaper, hint: 'Haber yazılarını yönetme' },
+  { to: '/admin/references', label: 'Referanslar', icon: Award, hint: 'Referans ve çözüm ortakları' },
+  { to: '/admin/media', label: 'Medya', icon: Image, hint: 'Görsel yükleme ve listeleme' },
+  { to: '/admin/settings', label: 'Site Ayarları', icon: Settings, hint: 'Marka, menü, footer ve iletişim' },
 ]
 
 export default function AdminLayout() {
@@ -45,11 +45,12 @@ export default function AdminLayout() {
           </div>
         </div>
         <nav className="flex-1 space-y-1 px-3 py-6">
-          {navigation.map(({ to, label, icon: Icon, end }) => (
+          {navigation.map(({ to, label, icon: Icon, end, hint }) => (
             <NavLink
               key={to}
               to={to}
               end={end}
+              title={hint}
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-sm px-3 py-2.5 text-sm transition ${
                   isActive ? 'bg-brand-700 text-white' : 'hover:bg-white/5 hover:text-white'
@@ -76,7 +77,7 @@ export default function AdminLayout() {
             </Link>
           </div>
           <div className="ml-auto flex items-center gap-2">
-            <label className="text-xs font-semibold text-plum-700" htmlFor="adminKey">
+            <label className="text-xs font-semibold text-plum-700" htmlFor="adminKey" title="Yazma işlemleri için API anahtarı">
               API Anahtarı
             </label>
             <input
@@ -84,10 +85,12 @@ export default function AdminLayout() {
               type="password"
               value={key}
               onChange={(event) => setKey(event.target.value)}
+              title="Varsayılan: local-dev-key. Değiştirip Kaydet'e basın."
               className="w-40 rounded-sm border border-line px-3 py-2 text-sm outline-none focus:border-brand-700"
             />
             <button
               onClick={saveKey}
+              title="Anahtarı tarayıcıda sakla"
               className="rounded-sm bg-brand-700 px-3 py-2 text-xs font-semibold text-white hover:bg-brand-800"
             >
               {saved ? 'Kaydedildi' : 'Kaydet'}
@@ -96,10 +99,11 @@ export default function AdminLayout() {
         </header>
 
         <div className="flex gap-2 overflow-x-auto border-b border-line bg-white px-5 py-3 lg:hidden">
-          {navigation.map(({ to, label, icon: Icon }) => (
+          {navigation.map(({ to, label, icon: Icon, hint }) => (
             <NavLink
               key={to}
               to={to}
+              title={hint}
               className={({ isActive }) =>
                 `inline-flex shrink-0 items-center gap-2 rounded-sm px-3 py-2 text-xs ${
                   isActive ? 'bg-brand-700 text-white' : 'bg-surface text-plum-700'
