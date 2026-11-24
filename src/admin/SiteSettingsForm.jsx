@@ -2,10 +2,13 @@ import { useState } from 'react'
 import {
   AdvancedJson,
   Field,
+  ImageField,
   Input,
   Panel,
   Repeatable,
+  Select,
   Textarea,
+  Toggle,
 } from './ui/Form'
 
 export default function SiteSettingsForm({ value, onSave, saving }) {
@@ -13,10 +16,20 @@ export default function SiteSettingsForm({ value, onSave, saving }) {
   const contact = site.contact || {}
   const footer = site.footer || {}
   const seo = site.seo || {}
+  const slider = {
+    enabled: false,
+    interval: 6500,
+    items: [],
+    ...(site.slider || {}),
+  }
 
   const patchContact = (changes) => setSite((current) => ({ ...current, contact: { ...current.contact, ...changes } }))
   const patchFooter = (changes) => setSite((current) => ({ ...current, footer: { ...current.footer, ...changes } }))
   const patchSeo = (changes) => setSite((current) => ({ ...current, seo: { ...current.seo, ...changes } }))
+  const patchSlider = (changes) => setSite((current) => ({
+    ...current,
+    slider: { ...slider, ...current.slider, ...changes },
+  }))
 
   return (
     <div className="space-y-6">
@@ -42,6 +55,85 @@ export default function SiteSettingsForm({ value, onSave, saving }) {
             <span className="text-xs text-plum-700">Logo önizlemesi</span>
           </div>
         )}
+      </Panel>
+
+      <Panel
+        title="Ana Sayfa Slider"
+        hint="Ana sayfadaki tanıtım alanı. Görseller buradan yüklenir; video arka planda kaydırma ile senkron oynatılır."
+        description="Slider kapalıysa mevcut statik tanıtım alanı gösterilir. Boş görsel bırakılırsa arka plan videosu ve soyut yer tutucu kullanılır."
+      >
+        <Toggle
+          checked={Boolean(slider.enabled)}
+          onChange={(enabled) => patchSlider({ enabled })}
+          label="Slider'ı etkinleştir"
+          hint="Ana sayfada slide alanını gösterir. Kapatırsanız eski tanıtım alanı geri gelir."
+        />
+        <Field label="Geçiş süresi (ms)" hint="Slaytların otomatik değişme aralığı; en az 2500 ms.">
+          <Input
+            type="number"
+            min="2500"
+            step="500"
+            value={slider.interval || 6500}
+            onChange={(e) => patchSlider({ interval: Number(e.target.value) })}
+          />
+        </Field>
+        <Repeatable
+          label="Slaytlar"
+          hint="Her slaytın metni, butonu ve isteğe bağlı görseli. Sıralama numarası küçük olan önce görünür."
+          value={slider.items || []}
+          onChange={(items) => patchSlider({ items })}
+          create={() => ({
+            src: '', alt: '', kicker: '', title: '', text: '',
+            ctaLabel: '', ctaHref: '/', art: 'art-1',
+            order: (slider.items?.length || 0) + 1, active: true,
+          })}
+          addLabel="Slayt ekle"
+        >
+          {(item, patch) => (
+            <>
+              <Field label="Üst etiket" hint="Küçük kicker metni; örn. MUSTAFAPAŞA 1.">
+                <Input value={item.kicker || ''} onChange={(e) => patch({ kicker: e.target.value })} />
+              </Field>
+              <Field label="Başlık" hint="*yıldız* içine alınan kelimeler italik vurgu olur; \n ile satır kırılır.">
+                <Textarea rows={3} value={item.title || ''} onChange={(e) => patch({ title: e.target.value })} />
+              </Field>
+              <Field label="Açıklama" hint="Başlığın altındaki kısa tanıtım metni.">
+                <Textarea rows={3} value={item.text || ''} onChange={(e) => patch({ text: e.target.value })} />
+              </Field>
+              <Field label="Buton metni" hint="Boş bırakılırsa buton gösterilmez.">
+                <Input value={item.ctaLabel || ''} onChange={(e) => patch({ ctaLabel: e.target.value })} />
+              </Field>
+              <Field label="Buton bağlantısı" hint="Site içi yol veya https:, mailto:, tel: bağlantısı.">
+                <Input value={item.ctaHref || ''} onChange={(e) => patch({ ctaHref: e.target.value })} />
+              </Field>
+              <ImageField
+                label="Slayt görseli"
+                hint="Medya paneline yükleyebilir veya /uploads/... yolunu yazabilirsiniz. Boşsa video arka plan görünür."
+                value={item.src || ''}
+                onChange={(src) => patch({ src })}
+              />
+              <Field label="Görsel açıklaması" hint="Erişilebilirlik için kısa açıklama.">
+                <Input value={item.alt || ''} onChange={(e) => patch({ alt: e.target.value })} />
+              </Field>
+              <Field label="Yer tutucu deseni" hint="Görsel yokken kullanılacak soyut desen.">
+                <Select value={item.art || 'art-1'} onChange={(e) => patch({ art: e.target.value })}>
+                  <option value="art-1">Desen 1</option>
+                  <option value="art-2">Desen 2</option>
+                  <option value="art-3">Desen 3</option>
+                </Select>
+              </Field>
+              <Field label="Sıra" hint="Küçük numara önce görünür.">
+                <Input type="number" value={item.order || 0} onChange={(e) => patch({ order: Number(e.target.value) })} />
+              </Field>
+              <Toggle
+                checked={item.active !== false}
+                onChange={(active) => patch({ active })}
+                label="Aktif"
+                hint="Pasif slaytlar ziyaretçilere gösterilmez."
+              />
+            </>
+          )}
+        </Repeatable>
       </Panel>
 
       <Panel

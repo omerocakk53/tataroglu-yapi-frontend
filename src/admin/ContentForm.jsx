@@ -51,15 +51,27 @@ const labels = {
   reference: 'Referans',
 }
 
+// Admin rotaları çoğul koleksiyon adı kullanır (projects, news);
+// form ve API tekil içerik tipi bekler (project, article).
+const kindMap = {
+  projects: 'project',
+  services: 'service',
+  news: 'article',
+  articles: 'article',
+  references: 'reference',
+}
+
 export default function ContentForm({ type, value, onSave, saving }) {
-  const [item, setItem] = useState(() => structuredClone(value))
+  const kind = kindMap[type] || type
+  const label = labels[kind] || 'İçerik'
+  const [item, setItem] = useState(() => structuredClone(value || {}))
   const meta = item.meta || {}
   const patchMeta = (changes) => setItem((current) => ({ ...current, meta: { ...current.meta, ...changes } }))
 
   return (
     <div className="space-y-6">
       <Panel
-        title={`${labels[type]} bilgileri`}
+        title={`${label} bilgileri`}
         hint="Ziyaretçiye görünen temel alanlar. Slug benzersiz olmalıdır."
         description="Slug, detay sayfasının adresini belirler; mevcut kaydı düzenlerken değiştirmeyin."
       >
@@ -90,15 +102,15 @@ export default function ContentForm({ type, value, onSave, saving }) {
         </Field>
       </Panel>
 
-      {metaFields[type].length > 0 && (
+      {(metaFields[kind] || []).length > 0 && (
         <Panel
           title="Ek bilgiler"
           hint="Kartlarda rozet veya detay sayfasında bilgi kutusu olarak gösterilir."
           description="Boş bırakılan alanlar arayüzde gizlenir."
         >
           <div className="grid gap-4 sm:grid-cols-2">
-            {metaFields[type].map(([key, label, hint]) => (
-              <Field key={key} label={label} hint={hint}>
+            {metaFields[kind].map(([key, fieldLabel, hint]) => (
+              <Field key={key} label={fieldLabel} hint={hint}>
                 {key === 'icon' ? (
                   <Select value={meta.icon || 'Ruler'} onChange={(e) => patchMeta({ icon: e.target.value })}>
                     {iconOptions.map((icon) => <option key={icon}>{icon}</option>)}
@@ -151,7 +163,7 @@ export default function ContentForm({ type, value, onSave, saving }) {
           disabled={saving}
           className="rounded-sm bg-brand-700 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-800 disabled:opacity-60"
         >
-          {saving ? 'Kaydediliyor…' : `${labels[type]} kaydet`}
+          {saving ? 'Kaydediliyor…' : `${label} kaydet`}
         </button>
         <AdvancedJson value={item} onSave={onSave} />
       </div>
