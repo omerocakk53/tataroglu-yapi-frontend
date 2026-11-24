@@ -16,7 +16,9 @@ import {
 const metaFields = {
   project: [
     ['category', 'Kategori', 'Örn. Konut, Ticari, Kentsel Dönüşüm'],
-    ['location', 'Konum', 'Şehir / ilçe bilgisi'],
+    ['location', 'Konum', 'Mahalle / ilçe / şehir bilgisi; harita başlığında görünür'],
+    ['lat', 'Harita enlemi', 'Örn. 40.800732 · detay sayfasındaki haritayı konumlandırır'],
+    ['lng', 'Harita boylamı', 'Örn. 29.431471 · harita konumunu tamamlar'],
     ['year', 'Yıl', 'Proje yılı'],
     ['area', 'Alan', 'Örn. 12.000 m²'],
     ['scope', 'Kapsam', 'Proje kapsamı'],
@@ -107,8 +109,8 @@ export default function ContentForm({ type, value, onSave, saving }) {
       {(metaFields[kind] || []).length > 0 && (
         <Panel
           title="Ek bilgiler"
-          hint="Kartlarda rozet veya detay sayfasında bilgi kutusu olarak gösterilir."
-          description="Boş bırakılan alanlar arayüzde gizlenir."
+          hint="Kartlarda rozet, detay sayfasında bilgi kutusu ve harita olarak gösterilir."
+          description="Konum ile enlem/boylam doldurulursa proje detayında harita açılır. Boş alanlar gizlenir."
         >
           <div className="grid gap-4 sm:grid-cols-2">
             {metaFields[kind].map(([key, fieldLabel, hint]) => (

@@ -6,6 +6,7 @@ import { mediaUrl } from '../lib/api'
 import { PageLoading } from '../components/LoadingScreen'
 import { RichText } from '../components/RichText'
 import Reveal from '../components/Reveal'
+import ProjectMap from '../components/ProjectMap'
 import NotFound from './NotFound'
 
 const config = {
@@ -90,7 +91,7 @@ export default function DetailPage({ type }) {
 
   const meta = item.meta || {}
   const chips = Object.entries(meta)
-    .filter(([key, value]) => value && !['icon'].includes(key))
+    .filter(([key, value]) => value && !['icon', 'lat', 'lng'].includes(key))
     .slice(0, 6)
 
   return (
@@ -121,6 +122,9 @@ export default function DetailPage({ type }) {
           />
         )}
         <ProjectGallery images={item.gallery} title={item.title} />
+        {type === 'project' && (
+          <ProjectMap title={item.title} location={meta.location} lat={meta.lat} lng={meta.lng} />
+        )}
         </Reveal>
         <Reveal direction="right">
         {chips.length > 0 && (
