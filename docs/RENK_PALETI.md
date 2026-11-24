@@ -1,95 +1,90 @@
 # Tataroğlu Yapı — Renk Paleti
 
-> Kaynak: `public/assets/logo.jpg` (Instagram profil fotoğrafı, 150×150 px)
-> Analiz tarihi: 24.11.2026 · Yöntem: Pillow ile renk kuantizasyonu + HSV doygunluk filtresi + WCAG kontrast hesabı
+> Kaynak: `public/assets/logo.jpg` — kullanıcı tarafından sağlanan **683×683 px** orijinal Instagram logosu
+> Analiz tarihi: 24.11.2026 · Yöntem: Pillow renk kuantizasyonu + HSV + WCAG kontrast hesabı
 
-## 1. Logodan çıkarılan ham renkler
+## 1. Logodan çıkarılan renkler (683 px)
 
-| Renk | Oran (tam görsel) | Kullanım alanı |
+| Renk | Oran | Açıklama |
 |---|---|---|
-| `#FFFFFF` | ~52% | Zemin / arka plan |
-| `#61A5D3` | ~6% | Baskın mavi (logo detayı) |
-| `#512B4C` | ~5% | Koyu mor (logo detayı) |
-| `#707DA1` | ~5% | Kırık lacivert-gri |
-| `#9EB5CE` / `#B4C9DE` | ~4–12% | Açık mavi geçişler |
-| `#CAE1F2` | ~4% | Çok açık mavi |
-| `#574A6C` | ~10% (merkez) | Mor-gri ara ton |
-
-> JPEG sıkıştırması ve 150 px çözünürlük nedeniyle değerler yaklaşıktır. Müşteriden vektör logo gelirse renkler yeniden ölçülmeli.
+| `#FFFFFF` | ~68% | Zemin / arka plan |
+| `#60A8DB` | ~6.5% | Baskın marka mavisi |
+| `#56183C` | ~3.4% | Koyu mor (en doygun koyu) |
+| `#5A4A75` | ~3.3% | Mor-gri ara ton |
+| `#578BC4` | ~2.5% | Orta mavi |
+| `#BAD5E9` / `#C3D8EB` | ~2–6% | Açık mavi geçişler |
+| `#6F9BC5` | ~2% | Kırık mavi (dekoratif) |
 
 ## 2. Kontrast kontrolü (WCAG)
 
-| Kombinasyon | Oran | Değerlendirme |
+| Kombinasyon | Oran | Karar |
 |---|---|---|
-| Beyaz / `#61A5D3` | 2.68:1 | ❌ Metin için yetersiz |
-| Koyu metin / `#61A5D3` | 6.62:1 | ✅ Vurgu alanında koyu metin kullanılmalı |
-| Beyaz / `#2C5F88` | 6.78:1 | ✅ Buton/link için uygun |
-| Beyaz / `#512B4C` | 11.67:1 | ✅ Koyu bölüm + beyaz metin |
-| `#512B4C` / Beyaz | 11.67:1 | ✅ Başlık metni |
-| Beyaz / `#707DA1` | 4.09:1 | ⚠️ Sınırda; büyük metinde kullanılabilir |
-| Koyu metin / `#CAE1F2` | 13.15:1 | ✅ Açık yüzey |
+| Beyaz / `#60A8DB` | 2.9:1 | ❌ Metin için yetersiz |
+| Koyu metin / `#60A8DB` | ~6.6:1 | ✅ Vurgu alanlarında koyu metin |
+| Beyaz / `#386280` | 6.5:1 | ✅ Buton ve link |
+| Beyaz / `#2F536B` | ~8:1 | ✅ Hover / aktif |
+| Beyaz / `#56183C` | 13.19:1 | ✅ Koyu zemin + beyaz metin |
+| Beyaz / `#5A4A75` | 7.86:1 | ✅ İkincil metin / koyu yüzey |
+| Koyu metin / `#C3D8EB` | 12.12:1 | ✅ Açık kart zeminleri |
 
-**Kural:** `#61A5D3` doğrudan buton rengi olarak kullanılmayacak; butonlarda koyulaştırılmış `#2C5F88` kullanılacak.
+**Kural:** Açık mavi `#60A8DB` buton zemininde beyaz metinle kullanılmaz; eylem renkleri koyulaştırılmış `#386280` / `#2F536B` kullanılır.
 
 ## 3. Nihai palet
 
-| Rol | Renk | Hex | Kullanım |
-|---|---|---|---|
-| **Primary** | Koyu marka mavisi | `#2C5F88` | Butonlar, linkler, aktif menü, form odak |
-| **Primary hover** | Daha koyu mavi | `#244F73` | Hover / active durumları |
-| **Primary light** | Marka mavisi | `#61A5D3` | İkon, vurgu çizgisi, grafik, hero aksanı |
-| **Primary soft** | Açık mavi | `#CAE1F2` | Kart zeminleri, hover arka planı |
-| **Secondary** | Koyu mor | `#512B4C` | Koyu hero/footer, başlıklar, admin sidebar |
-| **Secondary soft** | Mor-gri | `#574A6C` | Alt başlıklar, koyu yüzey ikincil metin |
-| **Muted** | Kırık lacivert-gri | `#707DA1` | Yan metin, rozet, ikincil bilgi |
-| **Border** | Açık gri-mavi | `#B4C9DE` | Kart kenarlıkları, ayırıcılar |
-| **Surface** | Kırık beyaz | `#F6F7FA` | Sayfa zeminı, hafif kartlar |
-| **Text** | Koyu ink | `#111827` | Gövde metni |
-| **White** | Beyaz | `#FFFFFF` | Kart zeminı, koyu yüzey üzerinde metin |
+| Rol | Hex | Kullanım |
+|---|---|---|
+| **Primary** | `#386280` | Buton, link, aktif menü, odak halkası |
+| **Primary hover** | `#2F536B` | Hover / active |
+| **Primary light** | `#60A8DB` | İkon, vurgu çizgisi, grafik serisi |
+| **Primary soft** | `#C3D8EB` | Açık kart zeminleri, hover arka planı |
+| **Secondary** | `#56183C` | Koyu hero/footer, başlık, admin sidebar |
+| **Secondary soft** | `#5A4A75` | Alt başlık, ikincil metin |
+| **Accent** | `#6F9BC5` | Rozet, dekoratif çizgi, ikincil grafik |
+| **Border** | `#BAD5E9` | Kart kenarlığı, ayırıcı |
+| **Surface** | `#F6F7FA` | Sayfa zeminı |
+| **Text** | `#111827` | Gövde metni |
+| **White** | `#FFFFFF` | Kart zeminı / koyu yüzey metni |
 
-## 4. CSS değişkenleri
-
-Dosya: `src/index.css`
+## 4. CSS değişkenleri (`src/index.css`)
 
 ```css
 :root {
-  --color-primary: #2c5f88;
-  --color-primary-hover: #244f73;
-  --color-primary-light: #61a5d3;
-  --color-primary-soft: #cae1f2;
-  --color-secondary: #512b4c;
-  --color-secondary-soft: #574a6c;
-  --color-muted: #707da1;
-  --color-border: #b4c9de;
+  --color-primary: #386280;
+  --color-primary-hover: #2f536b;
+  --color-primary-light: #60a8db;
+  --color-primary-soft: #c3d8eb;
+  --color-secondary: #56183c;
+  --color-secondary-soft: #5a4a75;
+  --color-accent: #6f9bc5;
+  --color-border: #bad5e9;
   --color-surface: #f6f7fa;
   --color-text: #111827;
   --color-white: #ffffff;
 }
 ```
 
-## 5. Tailwind v4 geçişi için token önerisi
-
-Tailwind kurulduğunda `src/index.css` içinde:
+## 5. Tailwind v4 token önerisi
 
 ```css
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #f6f9fc;
-  --color-brand-100: #cae1f2;
-  --color-brand-300: #61a5d3;
-  --color-brand-600: #2c5f88;
-  --color-brand-700: #244f73;
-  --color-plum-700: #574a6c;
-  --color-plum-900: #512b4c;
-  --color-slate-brand: #707da1;
-  --color-line: #b4c9de;
+  --color-brand-50: #eef6fc;
+  --color-brand-100: #c3d8eb;
+  --color-brand-300: #60a8db;
+  --color-brand-500: #578bc4;
+  --color-brand-700: #386280;
+  --color-brand-800: #2f536b;
+  --color-plum-700: #5a4a75;
+  --color-plum-900: #56183c;
+  --color-line: #bad5e9;
 }
 ```
 
 ## 6. Kullanım notları
 
-- Kurumsal/koyu alanlarda `#512B4C` zemin + beyaz metin kullanılabilir (11.67:1).
-- Açık mavi `#61A5D3` arka planında **beyaz metin kullanma**; koyu metin tercih et.
-- Mor ve mavi birlikte kullanılırken moru başlık/koyu alan, maviyi eylem/vurgu olarak konumlandır.
-- Admin dashboard: sidebar `#512B4C`, aktif menü `#2C5F88`, grafik serileri `#61A5D3` / `#707DA1`.
+- Hero/footer: `#56183C` zemin + beyaz metin (13.19:1).
+- Buton: `#386280` zemin + beyaz metin (6.5:1); hover `#2F536B`.
+- Açık mavi zeminlerde (`#60A8DB`, `#C3D8EB`) beyaz metin kullanma.
+- Admin: sidebar `#56183C`, aktif menü `#386280`, grafikler `#60A8DB` + `#6F9BC5`.
+- Logo artık 683 px; yine de ileride vektör (SVG) gelirse favicon ve baskı için kullanılacak.

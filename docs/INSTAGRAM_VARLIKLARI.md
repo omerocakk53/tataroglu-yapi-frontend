@@ -24,9 +24,10 @@
 
 ## Logo
 
-- Kaynak: profil `og:image` meta etiketi (Instagram CDN).
-- Yerel: `public/assets/logo.jpg`
-- **Önemli:** Instagram yalnızca **150×150 px** versiyonunu sunuyor. Daha yüksek çözünürlük denemeleri (320/640 px) CDN tarafından 403 ile reddedildi. Site başlığı için müşteriden **vektör logo (SVG/AI/PDF)** istenmeli; bu dosya geçici/placeholder niteliğindedir.
+- Kaynak: profil `og:image` meta etiketi (Instagram CDN); **683×683 px orijinal dosya kullanıcı tarafından sağlandı ve yerine konuldu**.
+- Yerel: `public/assets/logo.jpg` (683×683 px).
+- Instagram sayfası herkese açık HTML'de yalnızca 150×150 px önizleme veriyor; yüksek çözünürlüklü dosya kullanıcı tarafından eklendi.
+- Favicon/baskı için ileride vektör (SVG/AI/PDF) istenebilir.
 
 ## Kullanım
 

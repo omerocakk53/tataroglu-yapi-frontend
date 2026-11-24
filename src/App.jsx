@@ -35,8 +35,9 @@ export default function App() {
             ))}
           </div>
           <p className="note">
-            Görseller Instagram öne çıkanlarından alınmıştır (150×150 px). Vektör logo ve yüksek
-            çözünürlüklü proje fotoğrafları müşteriden istenecektir.
+            Logo 683×683 px orijinal dosyayla güncellendi. Proje kapakları Instagram öne
+            çıkanlarından alınmıştır (150×150 px); yüksek çözünürlüklü proje fotoğrafları
+            müşteriden istenecektir.
           </p>
         </section>
       </main>
