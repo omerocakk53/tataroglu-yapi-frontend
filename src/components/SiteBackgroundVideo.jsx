@@ -65,6 +65,7 @@ export default function SiteBackgroundVideo({ src = '/assets/home-background.mp4
         ref={videoRef}
         className="h-full w-full object-cover opacity-[0.14] saturate-50"
         src={src}
+        autoPlay={!reduced}
         muted
         loop
         playsInline
