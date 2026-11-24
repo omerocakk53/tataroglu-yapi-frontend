@@ -106,9 +106,15 @@ export default function HomeSlider({ items = [], interval = 6500 }) {
             </div>
 
             {slide.src && (
-              <div className="relative hidden lg:col-span-5 lg:block">
-                <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-sm border border-white/15 bg-plum-900 shadow-[0_30px_80px_rgba(10,10,25,.45)]">
-                  <img src={mediaUrl(slide.src)} alt={slide.alt || ''} className="h-full w-full object-cover" />
+              <div className="relative lg:col-span-5">
+                <div className="relative mx-auto aspect-[16/10] w-full max-w-md overflow-hidden rounded-sm border border-white/15 bg-plum-900 shadow-[0_30px_80px_rgba(10,10,25,.45)] sm:aspect-[4/3] lg:aspect-[4/5] lg:max-w-sm">
+                  <img
+                    src={mediaUrl(slide.src)}
+                    alt={slide.alt || ''}
+                    loading="eager"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-b from-plum-900/60 via-transparent to-transparent" />
                   <div className="absolute left-4 right-4 top-4 flex items-center justify-between text-[10px] font-semibold tracking-[0.25em] text-white/90">
                     <span>{site.brand || 'TATAROĞLU YAPI'}</span>

@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { lazy, Suspense, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useApi } from '../hooks/useApi'
@@ -6,8 +6,10 @@ import { mediaUrl } from '../lib/api'
 import { PageLoading } from '../components/LoadingScreen'
 import { RichText } from '../components/RichText'
 import Reveal from '../components/Reveal'
-import ProjectMap from '../components/ProjectMap'
 import NotFound from './NotFound'
+
+// Leaflet yalnızca proje detayında gerekiyor; ana paketi şişirmesin.
+const ProjectMap = lazy(() => import('../components/ProjectMap'))
 
 const config = {
   project: { endpoint: '/projects', back: '/projelerimiz', backLabel: 'Tüm projeler', label: 'PROJE' },
@@ -71,6 +73,7 @@ function ProjectGallery({ images = [], title = '' }) {
               src={mediaUrl(image.src)}
               alt={image.alt || `${title} görsel ${index + 1}`}
               loading="lazy"
+              decoding="async"
               className="h-72 w-full rounded-sm bg-surface object-cover sm:h-96"
             />
             {image.alt && <figcaption className="mt-2 text-xs text-plum-700">{image.alt}</figcaption>}
@@ -118,12 +121,16 @@ export default function DetailPage({ type }) {
           <img
             src={mediaUrl(item.cover.src)}
             alt={item.cover.alt || item.title}
+            loading="lazy"
+            decoding="async"
             className="mb-12 w-full rounded-sm object-cover"
           />
         )}
         <ProjectGallery images={item.gallery} title={item.title} />
         {type === 'project' && (
-          <ProjectMap title={item.title} location={meta.location} lat={meta.lat} lng={meta.lng} />
+          <Suspense fallback={<div className="mb-12 h-80 w-full animate-pulse rounded-sm border border-line bg-surface" />}>
+            <ProjectMap title={item.title} location={meta.location} lat={meta.lat} lng={meta.lng} />
+          </Suspense>
         )}
         </Reveal>
         <Reveal direction="right">

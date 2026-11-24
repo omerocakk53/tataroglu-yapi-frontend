@@ -68,7 +68,7 @@ export default function SiteBackgroundVideo({ src = '/assets/home-background.mp4
         muted
         loop
         playsInline
-        preload="auto"
+        preload="metadata"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-surface/70 via-surface/25 to-surface/80" />
     </div>

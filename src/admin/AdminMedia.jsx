@@ -82,7 +82,7 @@ export default function AdminMedia() {
         <div className="mt-8 grid gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {data.map((item) => (
             <div key={item.name} className="overflow-hidden rounded-sm border border-line bg-white">
-              <img src={mediaUrl(item.url)} alt={item.name} className="h-40 w-full object-cover" />
+              <img src={mediaUrl(item.url)} alt={item.name} loading="lazy" decoding="async" className="h-40 w-full object-cover" />
               <div className="p-3">
                 <p className="truncate text-xs font-semibold text-plum-900">{item.name}</p>
                 <p className="mt-1 font-mono text-[10px] text-brand-700">{item.url}</p>

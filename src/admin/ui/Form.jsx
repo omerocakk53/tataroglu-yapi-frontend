@@ -85,7 +85,7 @@ export function MediaPicker({ value = '', onChange }) {
               value === item.url ? 'border-brand-700' : 'border-transparent hover:border-brand-300'
             }`}
           >
-            <img src={mediaUrl(item.url)} alt={item.name} className="h-full w-full object-cover" />
+            <img src={mediaUrl(item.url)} alt={item.name} loading="lazy" decoding="async" className="h-full w-full object-cover" />
           </button>
         ))}
       </div>
