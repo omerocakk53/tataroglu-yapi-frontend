@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { RichText } from './RichText'
+import { useSite } from '../context/SiteContext'
 import { mediaUrl } from '../lib/api'
 
 function SmartLink({ href, children, className }) {
@@ -13,6 +14,7 @@ function SmartLink({ href, children, className }) {
 }
 
 export default function HomeSlider({ items = [], interval = 6500 }) {
+  const site = useSite()
   const [active, setActive] = useState(0)
   const [reduced, setReduced] = useState(false)
 
@@ -96,10 +98,12 @@ export default function HomeSlider({ items = [], interval = 6500 }) {
           <div className="relative hidden lg:col-span-5 lg:block">
             <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-sm border border-white/15 bg-plum-900 shadow-[0_30px_80px_rgba(10,10,25,.45)]">
               <img src={mediaUrl(slide.src)} alt={slide.alt || ''} className="h-full w-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-plum-900/45 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[10px] tracking-[0.25em] text-brand-100/80">
-                <span>TATAROĞLU YAPI</span>
-                <span>{String(active + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}</span>
+              <div className="absolute inset-0 bg-gradient-to-b from-plum-900/60 via-transparent to-transparent" />
+              <div className="absolute left-4 right-4 top-4 flex items-center justify-between text-[10px] font-semibold tracking-[0.25em] text-white/90">
+                <span>{site.brand || 'TATAROĞLU YAPI'}</span>
+                <span className="text-brand-100/80">
+                  {String(active + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
+                </span>
               </div>
             </div>
           </div>
