@@ -19,7 +19,7 @@ export default function SiteBackgroundVideo({ src = '/assets/home-background.mp4
 
   useEffect(() => {
     const video = videoRef.current
-    if (!video || reduced) return undefined
+    if (!video) return undefined
 
     const play = () => video.play().catch(() => {})
     const syncScroll = () => {
@@ -41,15 +41,26 @@ export default function SiteBackgroundVideo({ src = '/assets/home-background.mp4
         }
       })
     }
+    const onReady = () => {
+      play()
+      if (!reduced) syncScroll()
+    }
 
-    video.addEventListener('loadedmetadata', play)
-    window.addEventListener('scroll', syncScroll, { passive: true })
-    window.addEventListener('resize', syncScroll)
+    // Video her koşulda oynar; reduced-motion yalnızca kaydırma senkronunu kapatır.
+    video.addEventListener('loadedmetadata', onReady)
+    video.addEventListener('canplay', play)
+    video.addEventListener('ended', play)
+    if (!reduced) {
+      window.addEventListener('scroll', syncScroll, { passive: true })
+      window.addEventListener('resize', syncScroll)
+    }
     play()
-    syncScroll()
+    if (!reduced) syncScroll()
 
     return () => {
-      video.removeEventListener('loadedmetadata', play)
+      video.removeEventListener('loadedmetadata', onReady)
+      video.removeEventListener('canplay', play)
+      video.removeEventListener('ended', play)
       window.removeEventListener('scroll', syncScroll)
       window.removeEventListener('resize', syncScroll)
       if (frameRef.current) window.cancelAnimationFrame(frameRef.current)
@@ -65,11 +76,11 @@ export default function SiteBackgroundVideo({ src = '/assets/home-background.mp4
         ref={videoRef}
         className="h-full w-full object-cover opacity-[0.14] saturate-50"
         src={src}
-        autoPlay={!reduced}
+        autoPlay
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="auto"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-surface/70 via-surface/25 to-surface/80" />
     </div>
