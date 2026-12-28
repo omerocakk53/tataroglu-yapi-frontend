@@ -1,0 +1,1457 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-28T12:32:33.470Z",
+  "source": "http://localhost:3001/api",
+  "site": {
+    "key": "site",
+    "brand": "Tataroğlu Yapı",
+    "logo": "/assets/logo.jpg",
+    "tagline": "Temelden teslime, tek ekip.",
+    "contact": {
+      "email": "info@tataroglu.com",
+      "phone": "0850 532 34 84",
+      "whatsapp": "",
+      "address": "Türkiye",
+      "hours": ""
+    },
+    "navigation": [
+      {
+        "label": "Ana Sayfa",
+        "href": "/"
+      },
+      {
+        "label": "Projelerimiz",
+        "href": "/projelerimiz"
+      },
+      {
+        "label": "Hizmetlerimiz",
+        "href": "/hizmetlerimiz"
+      },
+      {
+        "label": "Sürecimiz",
+        "href": "/surecimiz"
+      },
+      {
+        "label": "Referanslar",
+        "href": "/referanslar"
+      },
+      {
+        "label": "Haberler",
+        "href": "/haberler"
+      },
+      {
+        "label": "Hakkımızda",
+        "href": "/hakkimizda"
+      },
+      {
+        "label": "İletişim",
+        "href": "/iletisim"
+      }
+    ],
+    "footer": {
+      "description": "Güçlü temeller, kalıcı değer. Konut, ticari ve kentsel dönüşüm projelerinde güvenilir çözüm ortağınız.",
+      "columns": [
+        {
+          "title": "Keşfet",
+          "links": [
+            {
+              "label": "Projelerimiz",
+              "href": "/projelerimiz"
+            },
+            {
+              "label": "Hizmetlerimiz",
+              "href": "/hizmetlerimiz"
+            },
+            {
+              "label": "Sürecimiz",
+              "href": "/surecimiz"
+            },
+            {
+              "label": "Referanslar",
+              "href": "/referanslar"
+            },
+            {
+              "label": "Haberler",
+              "href": "/haberler"
+            }
+          ],
+          "_id": "6b0584775b3645569681b8bd"
+        },
+        {
+          "title": "Kurumsal",
+          "links": [
+            {
+              "label": "Hakkımızda",
+              "href": "/hakkimizda"
+            },
+            {
+              "label": "İletişim",
+              "href": "/iletisim"
+            },
+            {
+              "label": "KVKK Aydınlatma Metni",
+              "href": "/kvkk"
+            },
+            {
+              "label": "Çerez Politikası",
+              "href": "/cerez-politikasi"
+            }
+          ],
+          "_id": "6b0584775b3645569681b8be"
+        }
+      ],
+      "copyright": "© 2026 Tataroğlu Yapı. Tüm hakları saklıdır."
+    },
+    "seo": {
+      "title": "Tataroğlu Yapı — Güçlü temeller, kalıcı değer",
+      "description": "Konut, ticari ve kentsel dönüşüm projelerinde anahtar teslim çözümler. Tataroğlu Yapı ile temelden teslime tek ekip."
+    },
+    "slider": {
+      "enabled": true,
+      "interval": 3500,
+      "items": [
+        {
+          "src": "/uploads/1795528425310-09a3hi.jpg",
+          "alt": "Geleceğin Mimarisi, Şehrin Yeni Yüzü kampanya görseli",
+          "kicker": "MODERN YAŞAM İÇİN",
+          "title": "Geleceğin Mimarisi,\n*Şehrin Yeni Yüzü*",
+          "text": "Estetik detayları, modern ahşap dokunuşları ve doğayı balkonunuza taşıyan peyzajıyla yaşam kalitenizi zirveye çıkarıyoruz. Tataroğlu Yapı kalitesiyle yükselen bu prestijli projede yerinizi şimdiden ayırtın.",
+          "ctaLabel": "Projelerimizi Keşfedin",
+          "ctaHref": "/projelerimiz",
+          "art": "art-1",
+          "order": 1,
+          "active": true
+        },
+        {
+          "src": "/uploads/1795528430850-wwbka6.jpg",
+          "alt": "Geleceğe Güvenle Adım Atın kampanya görseli",
+          "kicker": "PROJELER İÇİN",
+          "title": "Geleceğe Güvenle Adım Atın",
+          "text": "Hayalinizdeki yaşam alanlarını gerçeğe dönüştürmek ve güncel projelerimiz hakkında detaylı bilgi almak için bizimle iletişime geçebilirsiniz.",
+          "ctaLabel": "Projelerimiz",
+          "ctaHref": "/projelerimiz",
+          "art": "art-2",
+          "order": 2,
+          "active": true
+        },
+        {
+          "src": "/uploads/1795528435116-ruwymj.jpg",
+          "alt": "Mutfağın Akıllı Teknolojisi kampanya görseli",
+          "kicker": "MODERN YAŞAM İÇİN",
+          "title": "Mutfağın Akıllı Teknolojisi",
+          "text": "Tataroğlu Yapı olarak, mutfakta geçirdiğiniz zamanı daha keyifli ve pratik hale getiriyoruz. Şelale akış sistemli, entegre aydınlatmalı ve çok fonksiyonlu yeni nesil akıllı eviyelerimizle mutfak kültürünü yeniden tanımlıyoruz. Modern tasarımlarla hayatı kolaylaştıran çözümler evinizde.",
+          "ctaLabel": "Hizmetlerimiz",
+          "ctaHref": "/hizmetlerimiz",
+          "art": "art-3",
+          "order": 3,
+          "active": true
+        },
+        {
+          "src": "/uploads/1795528440470-dsophb.jpg",
+          "alt": "Manzaranın Kalbinde Farklı Bakış Açıları kampanya görseli",
+          "kicker": "MODERN YAŞAM İÇİN",
+          "title": "Manzaranın Kalbinde\n*Farklı Bakış Açıları*",
+          "text": "Mavinin ve yeşilin buluştuğu bu eşsiz manzarada, her güne huzurla uyanacaksınız. Şehrin gürültüsünden uzak ama hayata bir o kadar yakın modern bir yaşam sizi bekliyor.",
+          "ctaLabel": "Projelerimiz",
+          "ctaHref": "/projelerimiz",
+          "art": "art-1",
+          "order": 4,
+          "active": true
+        },
+        {
+          "src": "/uploads/mustafapasa-01.jpg",
+          "alt": "Mustafapaşa 1 projesi",
+          "kicker": "PROJELERİMİZ",
+          "title": "*Mustafapaşa 1*",
+          "text": "Mustafapaşa 1, Tataroğlu Yapı tarafından yürütülen konut inşaatı projelerindendir. Konum, alan, takvim ve kapsam detayları resmi veriler paylaşıldığında projelerimiz sayfasında yayınlanacaktır.",
+          "ctaLabel": "Projeyi İncele",
+          "ctaHref": "/projelerimiz/mustafapasa-1",
+          "art": "art-2",
+          "order": 5,
+          "active": true
+        },
+        {
+          "src": "/uploads/cayirova-01.jpg",
+          "alt": "Çayırova 1 projesi",
+          "kicker": "PROJELERİMİZ",
+          "title": "*Çayırova 1*",
+          "text": "Çayırova 1, Tataroğlu Yapı tarafından yürütülen konut inşaatı projelerindendir. Konum, alan, takvim ve kapsam detayları resmi veriler paylaşıldığında projelerimiz sayfasında yayınlanacaktır.",
+          "ctaLabel": "Projeyi İncele",
+          "ctaHref": "/projelerimiz/cayirova-1",
+          "art": "art-3",
+          "order": 6,
+          "active": true
+        }
+      ]
+    },
+    "_id": "6b0584654d46e2a42cd8f6ef",
+    "__v": 0,
+    "createdAt": "2026-11-24T12:34:45.528Z",
+    "updatedAt": "2026-11-24T17:47:26.334Z"
+  },
+  "pages": [
+    {
+      "hero": {
+        "kicker": "TATAROĞLU YAPI · TEMELDEN TESLİME",
+        "title": "Güçlü temeller,\n*kalıcı* değer.",
+        "lead": "Konuttan ticari yapılara, kentsel dönüşümden anahtar teslim projelere kadar; tek ekip, tek muhatap, şeffaf süreç.",
+        "variant": "dark",
+        "ctas": [
+          {
+            "label": "Projelerimizi Keşfet",
+            "href": "/projelerimiz",
+            "style": "primary"
+          },
+          {
+            "label": "Teklif alın",
+            "href": "/iletisim",
+            "style": "link"
+          }
+        ]
+      },
+      "seo": {
+        "title": "Tataroğlu Yapı — Ana Sayfa",
+        "description": "Konut, ticari ve kentsel dönüşüm projelerinde anahtar teslim çözümler. Tataroğlu Yapı ile temelden teslime tek ekip."
+      },
+      "_id": "6b0584654d46e2a42cd8f6f0",
+      "slug": "home",
+      "__v": 0,
+      "createdAt": "2026-11-24T12:34:45.654Z",
+      "order": 0,
+      "sections": [
+        {
+          "type": "intro",
+          "kicker": "01 / PROJELERİMİZ",
+          "title": "İnşa ettiğimiz *değerler*.",
+          "lead": "Her proje, doğru planlama ve disiplinli uygulamanın sonucudur. Çalışma alanlarımızı keşfedin.",
+          "variant": "cards",
+          "items": [
+            {
+              "no": "01 / YAŞAM",
+              "title": "Konut",
+              "text": "Evler, villalar ve seçkin yaşam alanları.",
+              "art": "art-1",
+              "href": "/projelerimiz"
+            },
+            {
+              "no": "02 / İŞ",
+              "title": "Ticari",
+              "text": "Ofis, mağaza ve yatırım değeri yüksek yapılar.",
+              "art": "art-2",
+              "href": "/projelerimiz"
+            },
+            {
+              "no": "03 / GELECEK",
+              "title": "Dönüşüm",
+              "text": "Kentsel dönüşüm ve yenileme projeleri.",
+              "art": "art-3",
+              "href": "/projelerimiz"
+            }
+          ],
+          "paragraphs": [],
+          "ctas": [
+            {
+              "label": "Tüm projeleri gör",
+              "href": "/projelerimiz",
+              "style": "link"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "kicker": "02 / HİZMETLERİMİZ",
+          "title": "Neler *yapıyoruz*?",
+          "lead": "Tek bir çatı altında planlama, mühendislik, şantiye yönetimi ve teslim.",
+          "items": [
+            {
+              "icon": "House",
+              "title": "Konut & Villa İnşaatı",
+              "text": "Yaşam alanlarını estetik, fonksiyon ve kaliteyle bir araya getiriyoruz.",
+              "href": "/hizmetlerimiz/konut-villa-insaati"
+            },
+            {
+              "icon": "RefreshCcw",
+              "title": "Kentsel Dönüşüm",
+              "text": "Mevcut yapıları güvenli ve çağdaş çözümlerle yeniden hayata geçiriyoruz.",
+              "href": "/hizmetlerimiz/kentsel-donusum"
+            },
+            {
+              "icon": "KeyRound",
+              "title": "Anahtar Teslim",
+              "text": "Projeden teslime kadar tek muhatap, şeffaf süreç, net teslim tarihi.",
+              "href": "/hizmetlerimiz/anahtar-teslim"
+            },
+            {
+              "icon": "Building2",
+              "title": "Ticari & Endüstriyel",
+              "text": "Ofis, üretim ve yatırım yapılarında ihtiyaca özel çözümler üretiyoruz.",
+              "href": "/hizmetlerimiz/ticari-endustriyel"
+            },
+            {
+              "icon": "ClipboardList",
+              "title": "Proje Yönetimi",
+              "text": "Şantiye şefliği, koordinasyon ve hakediş süreçlerini disiplinle yönetiyoruz.",
+              "href": "/hizmetlerimiz/proje-yonetimi"
+            },
+            {
+              "icon": "Ruler",
+              "title": "Yenileme & Restorasyon",
+              "text": "Mevcut değeri koruyarak yapılara yeni bir işlev ve uzun ömür kazandırıyoruz.",
+              "href": "/hizmetlerimiz/yenileme-restorasyon"
+            }
+          ],
+          "paragraphs": [],
+          "ctas": [
+            {
+              "label": "Tüm hizmetler",
+              "href": "/hizmetlerimiz",
+              "style": "link"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "kicker": "03 / SÜRECİMİZ",
+          "title": "Fikirden *teslime*.",
+          "lead": "Beş adımda, her aşamada sizinle.",
+          "variant": "dark",
+          "items": [
+            {
+              "no": "01",
+              "title": "Keşif",
+              "text": "İhtiyaç ve saha değerlendirmesi"
+            },
+            {
+              "no": "02",
+              "title": "Proje",
+              "text": "Mimari ve mühendislik çözümleri"
+            },
+            {
+              "no": "03",
+              "title": "Onay",
+              "text": "İzin, sözleşme ve planlama"
+            },
+            {
+              "no": "04",
+              "title": "İnşaat",
+              "text": "Kontrollü ve güvenli üretim"
+            },
+            {
+              "no": "05",
+              "title": "Teslim",
+              "text": "Anahtar teslim, eksiksiz teslimat"
+            }
+          ],
+          "paragraphs": [],
+          "ctas": [
+            {
+              "label": "Süreci incele",
+              "href": "/surecimiz",
+              "style": "link"
+            }
+          ]
+        },
+        {
+          "type": "split",
+          "kicker": "04 / KİMLER İÇİN ÇALIŞIYORUZ?",
+          "title": "İki farklı ihtiyaç, *tek ekip*.",
+          "items": [
+            {
+              "label": "BİREYSEL",
+              "title": "Yaşam alanınız",
+              "text": "Konut ve villa projelerinde planlamadan teslime kadar tüm süreci sizin adınıza yönetiyoruz.",
+              "cta": {
+                "label": "Konut projeleri",
+                "href": "/projelerimiz"
+              }
+            },
+            {
+              "label": "KURUMSAL",
+              "title": "Yatırımınız",
+              "text": "Ticari ve endüstriyel yapılarda güvenli, zamanında ve bütçeye uygun çözümler üretiyoruz.",
+              "cta": {
+                "label": "Taahhüt hizmetleri",
+                "href": "/hizmetlerimiz"
+              }
+            }
+          ],
+          "paragraphs": [],
+          "ctas": []
+        },
+        {
+          "type": "cta",
+          "kicker": "BİZE ULAŞIN",
+          "title": "Bir sonraki projeniz *burada başlasın*.",
+          "items": [],
+          "paragraphs": [],
+          "ctas": [
+            {
+              "label": "İletişime geçin",
+              "href": "/iletisim",
+              "style": "light"
+            }
+          ]
+        }
+      ],
+      "status": "published",
+      "title": "Ana Sayfa",
+      "updatedAt": "2026-11-24T17:47:26.406Z"
+    },
+    {
+      "hero": {
+        "kicker": "01 / PROJELERİMİZ",
+        "title": "İnşa ettiğimiz\n*değerler*.",
+        "lead": "Devam eden ve tamamlanan projelerimizi keşfedin. Her biri, doğru planlama ve disiplinli uygulamanın sonucu.",
+        "variant": "dark",
+        "ctas": [
+          {
+            "label": "Teklif alın",
+            "href": "/iletisim",
+            "style": "primary"
+          }
+        ]
+      },
+      "seo": {
+        "title": "Projelerimiz — Tataroğlu Yapı",
+        "description": "Tataroğlu Yapı konut, ticari ve kentsel dönüşüm projeleri."
+      },
+      "_id": "6b0584654d46e2a42cd8f6f2",
+      "slug": "projelerimiz",
+      "__v": 0,
+      "createdAt": "2026-11-24T12:34:45.740Z",
+      "order": 1,
+      "sections": [
+        {
+          "type": "intro",
+          "kicker": "PORTFÖY",
+          "title": "Projelerimiz",
+          "lead": "Kategorilere göre filtreleyebileceğiniz projelerimiz aşağıda listelenir.",
+          "variant": "plain",
+          "items": [],
+          "paragraphs": [],
+          "ctas": []
+        },
+        {
+          "type": "collection",
+          "kicker": "TÜM PROJELER",
+          "title": "İnşaat projeleri",
+          "lead": "Proje detaylarında kapsam, konum ve durum bilgileri yer alır.",
+          "source": "projects",
+          "limit": 12,
+          "items": [],
+          "paragraphs": [],
+          "ctas": []
+        },
+        {
+          "type": "cta",
+          "kicker": "SİZİN PROJENİZ",
+          "title": "Sıradaki proje *sizin olsun*.",
+          "items": [],
+          "paragraphs": [],
+          "ctas": [
+            {
+              "label": "Teklif isteyin",
+              "href": "/iletisim",
+              "style": "light"
+            }
+          ]
+        }
+      ],
+      "status": "published",
+      "title": "Projelerimiz",
+      "updatedAt": "2026-11-24T17:47:26.416Z"
+    },
+    {
+      "hero": {
+        "kicker": "02 / HİZMETLERİMİZ",
+        "title": "Neler *yapıyoruz*?",
+        "lead": "Tek bir çatı altında planlama, mühendislik, şantiye yönetimi ve teslim. İhtiyacınıza uygun hizmeti birlikte belirleyelim.",
+        "variant": "dark",
+        "ctas": [
+          {
+            "label": "Teklif alın",
+            "href": "/iletisim",
+            "style": "primary"
+          }
+        ]
+      },
+      "seo": {
+        "title": "Hizmetlerimiz — Tataroğlu Yapı",
+        "description": "Konut inşaatı, kentsel dönüşüm, anahtar teslim ve proje yönetimi hizmetlerimiz."
+      },
+      "_id": "6b0584654d46e2a42cd8f6f3",
+      "slug": "hizmetlerimiz",
+      "__v": 0,
+      "createdAt": "2026-11-24T12:34:45.741Z",
+      "order": 2,
+      "sections": [
+        {
+          "type": "collection",
+          "kicker": "HİZMET ALANLARI",
+          "title": "Uzmanlık alanlarımız",
+          "lead": "Her hizmetin kendi detay sayfasında kapsam ve yaklaşım bilgisi bulunur.",
+          "source": "services",
+          "limit": 12,
+          "items": [],
+          "paragraphs": [],
+          "ctas": []
+        },
+        {
+          "type": "cta",
+          "kicker": "BİZE ULAŞIN",
+          "title": "İhtiyacınızı *konuşalım*.",
+          "items": [],
+          "paragraphs": [],
+          "ctas": [
+            {
+              "label": "İletişime geçin",
+              "href": "/iletisim",
+              "style": "light"
+            }
+          ]
+        }
+      ],
+      "status": "published",
+      "title": "Hizmetlerimiz",
+      "updatedAt": "2026-11-24T17:47:26.420Z"
+    },
+    {
+      "hero": {
+        "kicker": "03 / SÜRECİMİZ",
+        "title": "Fikirden *teslime*.",
+        "lead": "Beş adımda, her aşamada sizinle. Sürecin tamamı tek muhatapla yürür.",
+        "variant": "dark",
+        "ctas": [
+          {
+            "label": "Teklif alın",
+            "href": "/iletisim",
+            "style": "primary"
+          }
+        ]
+      },
+      "seo": {
+        "title": "Sürecimiz — Tataroğlu Yapı",
+        "description": "Tataroğlu Yapı ile keşiften teslime kadar beş adımlı çalışma süreci."
+      },
+      "_id": "6b0584654d46e2a42cd8f6f4",
+      "slug": "surecimiz",
+      "__v": 0,
+      "createdAt": "2026-11-24T12:34:45.742Z",
+      "order": 3,
+      "sections": [
+        {
+          "type": "steps",
+          "kicker": "NASIL ÇALIŞIYORUZ?",
+          "title": "Beş *adım*",
+          "lead": "Keşiften teslime kadar her aşamanın çıktısı nettir.",
+          "variant": "light",
+          "items": [
+            {
+              "no": "01",
+              "title": "Keşif",
+              "text": "İhtiyaç ve saha değerlendirmesi"
+            },
+            {
+              "no": "02",
+              "title": "Proje",
+              "text": "Mimari ve mühendislik çözümleri"
+            },
+            {
+              "no": "03",
+              "title": "Onay",
+              "text": "İzin, sözleşme ve planlama"
+            },
+            {
+              "no": "04",
+              "title": "İnşaat",
+              "text": "Kontrollü ve güvenli üretim"
+            },
+            {
+              "no": "05",
+              "title": "Teslim",
+              "text": "Anahtar teslim, eksiksiz teslimat"
+            }
+          ],
+          "paragraphs": [],
+          "ctas": []
+        },
+        {
+          "type": "text",
+          "kicker": "SÖZÜMÜZ",
+          "title": "Şeffaf ve *öngörülebilir*.",
+          "items": [],
+          "paragraphs": [
+            "Her adımda size bilgi verir, onayınızı alır ve sonraki aşamaya birlikte geçeriz."
+          ],
+          "ctas": []
+        },
+        {
+          "type": "cta",
+          "kicker": "BAŞLAYALIM",
+          "title": "İlk adımı *birlikte atalım*.",
+          "items": [],
+          "paragraphs": [],
+          "ctas": [
+            {
+              "label": "İletişime geçin",
+              "href": "/iletisim",
+              "style": "light"
+            }
+          ]
+        }
+      ],
+      "status": "published",
+      "title": "Sürecimiz",
+      "updatedAt": "2026-11-24T17:47:26.421Z"
+    },
+    {
+      "hero": {
+        "kicker": "REFERANSLAR",
+        "title": "Güven, *birlikte* inşa edilir.",
+        "lead": "Paylaşılabilir çözüm ortağı ve işveren referansları bu sayfada yayınlanır.",
+        "variant": "dark",
+        "ctas": [
+          {
+            "label": "Projelerimiz",
+            "href": "/projelerimiz",
+            "style": "primary"
+          }
+        ]
+      },
+      "seo": {
+        "title": "Referanslar — Tataroğlu Yapı",
+        "description": "Tataroğlu Yapı referansları ve çözüm ortakları."
+      },
+      "_id": "6b0584654d46e2a42cd8f6f5",
+      "slug": "referanslar",
+      "__v": 0,
+      "createdAt": "2026-11-24T12:34:45.744Z",
+      "order": 4,
+      "sections": [
+        {
+          "type": "collection",
+          "kicker": "ÇÖZÜM ORTAKLARI",
+          "title": "Referanslar",
+          "lead": "Referans logoları ve sertifikalar eklendikçe bu alan güncellenecek.",
+          "source": "references",
+          "limit": 20,
+          "items": [],
+          "paragraphs": [],
+          "ctas": []
+        },
+        {
+          "type": "cta",
+          "kicker": "BİZE ULAŞIN",
+          "title": "Referanslarımızı *birlikte büyütelim*.",
+          "items": [],
+          "paragraphs": [],
+          "ctas": [
+            {
+              "label": "İletişime geçin",
+              "href": "/iletisim",
+              "style": "light"
+            }
+          ]
+        }
+      ],
+      "status": "published",
+      "title": "Referanslar",
+      "updatedAt": "2026-11-24T17:47:26.423Z"
+    },
+    {
+      "hero": {
+        "kicker": "BİZ KİMİZ?",
+        "title": "Temelden teslime\n*tek ekip*.",
+        "lead": "Tataroğlu Yapı, bağımsız kurumsal kimliğiyle konut ve ticari yapılarda güvenilir çözüm ortağınızdır.",
+        "variant": "dark",
+        "ctas": [
+          {
+            "label": "Projelerimiz",
+            "href": "/projelerimiz",
+            "style": "primary"
+          }
+        ]
+      },
+      "seo": {
+        "title": "Hakkımızda — Tataroğlu Yapı",
+        "description": "Tataroğlu Yapı hakkında doğrulanmış bilgiler ve çalışma yaklaşımımız."
+      },
+      "_id": "6b0584654d46e2a42cd8f6f1",
+      "slug": "hakkimizda",
+      "__v": 0,
+      "createdAt": "2026-11-24T12:34:45.729Z",
+      "order": 5,
+      "sections": [
+        {
+          "type": "text",
+          "kicker": "01 / BİZ KİMİZ?",
+          "title": "Yaptığımız işin *arkasında dururuz*.",
+          "items": [],
+          "paragraphs": [
+            "Tataroğlu Yapı, konut ve ticari yapı projelerinde planlama, mühendislik, şantiye yönetimi ve teslim süreçlerini tek çatı altında yürütür. Amacımız yalnızca bir yapı inşa etmek değil; uzun yıllar güvenle kullanılacak bir değer bırakmaktır.",
+            "Her projede tek bir muhatapla çalışır, kararları şeffaf biçimde paylaşır ve söz verdiğimiz tarihe sadık kalırız. Kuruluş yılı, tamamlanan proje sayısı ve ekip bilgileri tarafımızdan paylaşıldığında bu sayfaya eklenecektir."
+          ],
+          "ctas": []
+        },
+        {
+          "type": "stats",
+          "kicker": "02 / BİZİ FARKLI KILAN",
+          "title": "Rakamlar yerine *yaklaşım*.",
+          "items": [
+            {
+              "value": "Yılların",
+              "label": "Saha deneyimi",
+              "text": "Her aşamada sahada edinilmiş bilgi"
+            },
+            {
+              "value": "Onlarca",
+              "label": "Tamamlanan iş",
+              "text": "Bitirilmiş projelerle güven"
+            },
+            {
+              "value": "Binlerce",
+              "label": "Metrekare",
+              "text": "Geniş hizmet alanı"
+            },
+            {
+              "value": "Tek",
+              "label": "Muhatap",
+              "text": "Sürecin tamamında aynı ekip"
+            }
+          ],
+          "paragraphs": [],
+          "ctas": []
+        },
+        {
+          "type": "grid",
+          "kicker": "03 / DEĞERLERİMİZ",
+          "title": "Nasıl *çalışıyoruz*?",
+          "items": [
+            {
+              "icon": "ClipboardList",
+              "title": "Şeffaflık",
+              "text": "Süreç, bütçe ve takvim her aşamada görünür."
+            },
+            {
+              "icon": "Ruler",
+              "title": "Kalite",
+              "text": "Malzeme ve işçilikte ödün vermeyen yaklaşım."
+            },
+            {
+              "icon": "KeyRound",
+              "title": "Zamanında teslim",
+              "text": "Planlanan tarihe sadık, eksiksiz teslimat."
+            },
+            {
+              "icon": "House",
+              "title": "Güvenli şantiye",
+              "text": "İş güvenliği ve düzenli saha kontrolü."
+            }
+          ],
+          "paragraphs": [],
+          "ctas": []
+        },
+        {
+          "type": "cta",
+          "kicker": "BİZE ULAŞIN",
+          "title": "Birlikte *çalışalım*.",
+          "items": [],
+          "paragraphs": [],
+          "ctas": [
+            {
+              "label": "İletişime geçin",
+              "href": "/iletisim",
+              "style": "light"
+            }
+          ]
+        }
+      ],
+      "status": "published",
+      "title": "Hakkımızda",
+      "updatedAt": "2026-11-24T17:47:26.414Z"
+    },
+    {
+      "hero": {
+        "kicker": "HABERLER",
+        "title": "Şantiyeden *notlar*.",
+        "lead": "Proje lansmanları, şantiye haberleri ve sektör duyuruları.",
+        "variant": "dark",
+        "ctas": [
+          {
+            "label": "Projelerimiz",
+            "href": "/projelerimiz",
+            "style": "primary"
+          }
+        ]
+      },
+      "seo": {
+        "title": "Haberler — Tataroğlu Yapı",
+        "description": "Tataroğlu Yapı şantiye haberleri ve sektör duyuruları."
+      },
+      "_id": "6b0584654d46e2a42cd8f6f6",
+      "slug": "haberler",
+      "__v": 0,
+      "createdAt": "2026-11-24T12:34:45.744Z",
+      "order": 6,
+      "sections": [
+        {
+          "type": "collection",
+          "kicker": "GÜNCEL",
+          "title": "Haberler",
+          "lead": "Yazılar API üzerinden yönetilir; yeni içerik eklendikçe otomatik görünür.",
+          "source": "articles",
+          "limit": 20,
+          "items": [],
+          "paragraphs": [],
+          "ctas": []
+        },
+        {
+          "type": "cta",
+          "kicker": "TAKİPTE KALIN",
+          "title": "Yeni projeleri *kaçırmayın*.",
+          "items": [],
+          "paragraphs": [],
+          "ctas": [
+            {
+              "label": "İletişime geçin",
+              "href": "/iletisim",
+              "style": "light"
+            }
+          ]
+        }
+      ],
+      "status": "published",
+      "title": "Haberler",
+      "updatedAt": "2026-11-24T17:47:26.424Z"
+    },
+    {
+      "hero": {
+        "kicker": "İLETİŞİM",
+        "title": "Bir projeniz mi *var*?",
+        "lead": "Projenizi anlatın, birlikte ilk adımı planlayalım. Tüm içerik ve iletişim bilgileri API üzerinden yönetilir.",
+        "variant": "dark",
+        "ctas": []
+      },
+      "seo": {
+        "title": "İletişim — Tataroğlu Yapı",
+        "description": "Tataroğlu Yapı ile iletişime geçin, projeniz için teklif alın."
+      },
+      "_id": "6b0584654d46e2a42cd8f6f7",
+      "slug": "iletisim",
+      "__v": 0,
+      "createdAt": "2026-11-24T12:34:45.745Z",
+      "order": 7,
+      "sections": [
+        {
+          "type": "text",
+          "kicker": "NASIL ULAŞIRSINIZ?",
+          "title": "Bize *yazın*.",
+          "items": [],
+          "paragraphs": [
+            "Telefon, e-posta ve adres bilgileri site ayarlarından (API) yönetilir. Gerçek iletişim bilgileri paylaşıldığında bu sayfa otomatik güncellenecektir."
+          ],
+          "ctas": []
+        },
+        {
+          "type": "split",
+          "kicker": "İLETİŞİM KANALLARI",
+          "title": "Size *nasıl yardımcı olabiliriz*?",
+          "items": [
+            {
+              "label": "PROJE TALEBİ",
+              "title": "Teklif isteyin",
+              "text": "Proje türünüzü ve şehir bilgisini paylaşın, size geri dönelim.",
+              "cta": {
+                "label": "E-posta gönder",
+                "href": "mailto:info@tataroglu.com"
+              }
+            },
+            {
+              "label": "GENEL",
+              "title": "Bilgi alın",
+              "text": "Hizmetler, projeler ve çalışma sürecimiz hakkında sorularınızı iletin.",
+              "cta": {
+                "label": "E-posta gönder",
+                "href": "mailto:info@tataroglu.com"
+              }
+            }
+          ],
+          "paragraphs": [],
+          "ctas": []
+        },
+        {
+          "type": "cta",
+          "kicker": "TEKLİF",
+          "title": "Konuşmaya *başlayalım*.",
+          "items": [],
+          "paragraphs": [],
+          "ctas": [
+            {
+              "label": "E-posta gönder",
+              "href": "mailto:info@tataroglu.com",
+              "style": "light"
+            }
+          ]
+        }
+      ],
+      "status": "published",
+      "title": "İletişim",
+      "updatedAt": "2026-11-24T17:47:26.425Z"
+    },
+    {
+      "hero": {
+        "kicker": "YASAL",
+        "title": "KVKK *Aydınlatma Metni*",
+        "lead": "Kişisel verilerin korunmasına ilişkin aydınlatma metni.",
+        "variant": "dark",
+        "ctas": []
+      },
+      "seo": {
+        "title": "KVKK — Tataroğlu Yapı",
+        "description": "KVKK aydınlatma metni."
+      },
+      "_id": "6b0584654d46e2a42cd8f6f8",
+      "slug": "kvkk",
+      "__v": 0,
+      "createdAt": "2026-11-24T12:34:45.746Z",
+      "order": 8,
+      "sections": [
+        {
+          "type": "text",
+          "kicker": "AYDINLATMA",
+          "title": "Verileriniz *korunur*.",
+          "items": [],
+          "paragraphs": [
+            "Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında hazırlanacaktır.",
+            "İletişim formu üzerinden toplanacak verilerin işlenme amacı, saklama süresi ve haklarınız yayımlanmadan önce hukuki incelemeden geçirilecektir."
+          ],
+          "ctas": []
+        }
+      ],
+      "status": "published",
+      "title": "KVKK Aydınlatma Metni",
+      "updatedAt": "2026-11-24T17:47:26.427Z"
+    },
+    {
+      "hero": {
+        "kicker": "YASAL",
+        "title": "Çerez *Politası*",
+        "lead": "Web sitesinde kullanılan çerezler hakkında bilgilendirme.",
+        "variant": "dark",
+        "ctas": []
+      },
+      "seo": {
+        "title": "Çerez Politikası — Tataroğlu Yapı",
+        "description": "Çerez politikası."
+      },
+      "_id": "6b0584654d46e2a42cd8f6f9",
+      "slug": "cerez-politikasi",
+      "__v": 0,
+      "createdAt": "2026-11-24T12:34:45.747Z",
+      "order": 9,
+      "sections": [
+        {
+          "type": "text",
+          "kicker": "ÇEREZLER",
+          "title": "Şeffaf *kullanım*.",
+          "items": [],
+          "paragraphs": [
+            "Bu site temel çalışma çerezleri dışında şu anda analiz veya pazarlama çeresi kullanmamaktadır.",
+            "Analytics ve Search Console kurulduğunda bu politika güncellenecektir."
+          ],
+          "ctas": []
+        }
+      ],
+      "status": "published",
+      "title": "Çerez Politikası",
+      "updatedAt": "2026-11-24T17:47:26.428Z"
+    }
+  ],
+  "collections": {
+    "projects": [
+      {
+        "_id": "6b0584654d46e2a42cd8f700",
+        "kind": "project",
+        "slug": "mustafapasa-1",
+        "__v": 0,
+        "body": "Mustafapaşa 1, Tataroğlu Yapı tarafından yürütülen konut inşaatı projelerindendir.\n\nProjenin konum, alan, takvim ve kapsam detayları resmi veriler paylaşıldığında bu kayıt üzerinden yayınlanacaktır.",
+        "createdAt": "2026-11-24T12:34:45.752Z",
+        "featured": false,
+        "gallery": [
+          {
+            "src": "/uploads/mustafapasa-01.jpg",
+            "alt": "Mustafapaşa 1 — görsel 1",
+            "order": 1
+          },
+          {
+            "src": "/uploads/mustafapasa-02.jpg",
+            "alt": "Mustafapaşa 1 — görsel 2",
+            "order": 2
+          },
+          {
+            "src": "/uploads/mustafapasa-03.jpg",
+            "alt": "Mustafapaşa 1 — görsel 3",
+            "order": 3
+          },
+          {
+            "src": "/uploads/mustafapasa-04.jpg",
+            "alt": "Mustafapaşa 1 — görsel 4",
+            "order": 4
+          },
+          {
+            "src": "/uploads/mustafapasa-05.jpg",
+            "alt": "Mustafapaşa 1 — görsel 5",
+            "order": 5
+          },
+          {
+            "src": "/uploads/mustafapasa-06.jpg",
+            "alt": "Mustafapaşa 1 — görsel 6",
+            "order": 6
+          },
+          {
+            "src": "/uploads/mustafapasa-07.jpg",
+            "alt": "Mustafapaşa 1 — görsel 7",
+            "order": 7
+          },
+          {
+            "src": "/uploads/mustafapasa-08.jpg",
+            "alt": "Mustafapaşa 1 — görsel 8",
+            "order": 8
+          },
+          {
+            "src": "/uploads/mustafapasa-09.jpg",
+            "alt": "Mustafapaşa 1 — görsel 9",
+            "order": 9
+          },
+          {
+            "src": "/uploads/mustafapasa-10.jpg",
+            "alt": "Mustafapaşa 1 — görsel 10",
+            "order": 10
+          },
+          {
+            "src": "/uploads/mustafapasa-11.jpg",
+            "alt": "Mustafapaşa 1 — görsel 11",
+            "order": 11
+          }
+        ],
+        "meta": {
+          "category": "Konut",
+          "location": "Mustafapaşa Mahallesi, Gebze / Kocaeli",
+          "lat": "40.800732",
+          "lng": "29.431471",
+          "year": "",
+          "area": "",
+          "scope": "",
+          "client": "",
+          "status": ""
+        },
+        "order": 1,
+        "status": "published",
+        "summary": "Mustafapaşa bölgesinde yürütülen konut inşaatı projesi.",
+        "title": "Mustafapaşa 1",
+        "updatedAt": "2026-11-24T17:47:26.437Z",
+        "cover": {
+          "src": "/uploads/mustafapasa-01.jpg",
+          "alt": "Mustafapaşa 1 kapak görseli",
+          "order": 0
+        }
+      },
+      {
+        "_id": "6b0584654d46e2a42cd8f701",
+        "slug": "cayirova-1",
+        "kind": "project",
+        "__v": 0,
+        "body": "Çayırova 1, Tataroğlu Yapı tarafından yürütülen konut inşaatı projelerindendir.\n\nProjenin konum, alan, takvim ve kapsam detayları resmi veriler paylaşıldığında bu kayıt üzerinden yayınlanacaktır.",
+        "createdAt": "2026-11-24T12:34:45.753Z",
+        "featured": false,
+        "gallery": [
+          {
+            "src": "/uploads/cayirova-01.jpg",
+            "alt": "Çayırova 1 — görsel 1",
+            "order": 1
+          },
+          {
+            "src": "/uploads/cayirova-02.jpg",
+            "alt": "Çayırova 1 — görsel 2",
+            "order": 2
+          },
+          {
+            "src": "/uploads/cayirova-03.jpg",
+            "alt": "Çayırova 1 — görsel 3",
+            "order": 3
+          },
+          {
+            "src": "/uploads/cayirova-04.jpg",
+            "alt": "Çayırova 1 — görsel 4",
+            "order": 4
+          },
+          {
+            "src": "/uploads/cayirova-05.jpg",
+            "alt": "Çayırova 1 — görsel 5",
+            "order": 5
+          },
+          {
+            "src": "/uploads/cayirova-06.jpg",
+            "alt": "Çayırova 1 — görsel 6",
+            "order": 6
+          },
+          {
+            "src": "/uploads/cayirova-07.jpg",
+            "alt": "Çayırova 1 — görsel 7",
+            "order": 7
+          },
+          {
+            "src": "/uploads/cayirova-08.jpg",
+            "alt": "Çayırova 1 — görsel 8",
+            "order": 8
+          },
+          {
+            "src": "/uploads/cayirova-09.jpg",
+            "alt": "Çayırova 1 — görsel 9",
+            "order": 9
+          },
+          {
+            "src": "/uploads/cayirova-10.jpg",
+            "alt": "Çayırova 1 — görsel 10",
+            "order": 10
+          },
+          {
+            "src": "/uploads/cayirova-11.jpg",
+            "alt": "Çayırova 1 — görsel 11",
+            "order": 11
+          }
+        ],
+        "meta": {
+          "category": "Konut",
+          "location": "Çayırova / Kocaeli",
+          "lat": "40.8105337",
+          "lng": "29.3473731",
+          "year": "",
+          "area": "",
+          "scope": "",
+          "client": "",
+          "status": ""
+        },
+        "order": 2,
+        "status": "published",
+        "summary": "Çayırova bölgesinde yürütülen konut inşaatı projesi.",
+        "title": "Çayırova 1",
+        "updatedAt": "2026-11-24T17:47:26.438Z",
+        "cover": {
+          "src": "/uploads/cayirova-01.jpg",
+          "alt": "Çayırova 1 kapak görseli",
+          "order": 0
+        }
+      }
+    ],
+    "services": [
+      {
+        "_id": "6b0584654d46e2a42cd8f6fa",
+        "kind": "service",
+        "slug": "konut-villa-insaati",
+        "__v": 0,
+        "body": "Yaşam alanlarını estetik, fonksiyon ve kaliteyle bir araya getiriyoruz.\n\nBu hizmet kapsamında ihtiyaç analizi, çözüm önerisi, uygulama ve teslim adımları tek ekip tarafından yürütülür.",
+        "createdAt": "2026-11-24T12:34:45.748Z",
+        "featured": false,
+        "gallery": [],
+        "meta": {
+          "icon": "House"
+        },
+        "order": 1,
+        "status": "published",
+        "summary": "Yaşam alanlarını estetik, fonksiyon ve kaliteyle bir araya getiriyoruz.",
+        "title": "Konut & Villa İnşaatı",
+        "updatedAt": "2026-11-24T17:47:26.430Z"
+      },
+      {
+        "_id": "6b0584654d46e2a42cd8f6fb",
+        "slug": "kentsel-donusum",
+        "kind": "service",
+        "__v": 0,
+        "body": "Mevcut yapıları güvenli ve çağdaş çözümlerle yeniden hayata geçiriyoruz.\n\nBu hizmet kapsamında ihtiyaç analizi, çözüm önerisi, uygulama ve teslim adımları tek ekip tarafından yürütülür.",
+        "createdAt": "2026-11-24T12:34:45.749Z",
+        "featured": false,
+        "gallery": [],
+        "meta": {
+          "icon": "RefreshCcw"
+        },
+        "order": 2,
+        "status": "published",
+        "summary": "Mevcut yapıları güvenli ve çağdaş çözümlerle yeniden hayata geçiriyoruz.",
+        "title": "Kentsel Dönüşüm",
+        "updatedAt": "2026-11-24T17:47:26.432Z"
+      },
+      {
+        "_id": "6b0584654d46e2a42cd8f6fc",
+        "kind": "service",
+        "slug": "anahtar-teslim",
+        "__v": 0,
+        "body": "Projeden teslime kadar tek muhatap, şeffaf süreç, net teslim tarihi.\n\nBu hizmet kapsamında ihtiyaç analizi, çözüm önerisi, uygulama ve teslim adımları tek ekip tarafından yürütülür.",
+        "createdAt": "2026-11-24T12:34:45.750Z",
+        "featured": false,
+        "gallery": [],
+        "meta": {
+          "icon": "KeyRound"
+        },
+        "order": 3,
+        "status": "published",
+        "summary": "Projeden teslime kadar tek muhatap, şeffaf süreç, net teslim tarihi.",
+        "title": "Anahtar Teslim",
+        "updatedAt": "2026-11-24T17:47:26.433Z"
+      },
+      {
+        "_id": "6b0584654d46e2a42cd8f6fd",
+        "slug": "ticari-endustriyel",
+        "kind": "service",
+        "__v": 0,
+        "body": "Ofis, üretim ve yatırım yapılarında ihtiyaca özel çözümler üretiyoruz.\n\nBu hizmet kapsamında ihtiyaç analizi, çözüm önerisi, uygulama ve teslim adımları tek ekip tarafından yürütülür.",
+        "createdAt": "2026-11-24T12:34:45.750Z",
+        "featured": false,
+        "gallery": [],
+        "meta": {
+          "icon": "Building2"
+        },
+        "order": 4,
+        "status": "published",
+        "summary": "Ofis, üretim ve yatırım yapılarında ihtiyaca özel çözümler üretiyoruz.",
+        "title": "Ticari & Endüstriyel",
+        "updatedAt": "2026-11-24T17:47:26.435Z"
+      },
+      {
+        "_id": "6b0584654d46e2a42cd8f6fe",
+        "kind": "service",
+        "slug": "proje-yonetimi",
+        "__v": 0,
+        "body": "Şantiye şefliği, koordinasyon ve hakediş süreçlerini disiplinle yönetiyoruz.\n\nBu hizmet kapsamında ihtiyaç analizi, çözüm önerisi, uygulama ve teslim adımları tek ekip tarafından yürütülür.",
+        "createdAt": "2026-11-24T12:34:45.751Z",
+        "featured": false,
+        "gallery": [],
+        "meta": {
+          "icon": "ClipboardList"
+        },
+        "order": 5,
+        "status": "published",
+        "summary": "Şantiye şefliği, koordinasyon ve hakediş süreçlerini disiplinle yönetiyoruz.",
+        "title": "Proje Yönetimi",
+        "updatedAt": "2026-11-24T17:47:26.436Z"
+      },
+      {
+        "_id": "6b0584654d46e2a42cd8f6ff",
+        "slug": "yenileme-restorasyon",
+        "kind": "service",
+        "__v": 0,
+        "body": "Mevcut değeri koruyarak yapılara yeni bir işlev ve uzun ömür kazandırıyoruz.\n\nBu hizmet kapsamında ihtiyaç analizi, çözüm önerisi, uygulama ve teslim adımları tek ekip tarafından yürütülür.",
+        "createdAt": "2026-11-24T12:34:45.752Z",
+        "featured": false,
+        "gallery": [],
+        "meta": {
+          "icon": "Ruler"
+        },
+        "order": 6,
+        "status": "published",
+        "summary": "Mevcut değeri koruyarak yapılara yeni bir işlev ve uzun ömür kazandırıyoruz.",
+        "title": "Yenileme & Restorasyon",
+        "updatedAt": "2026-11-24T17:47:26.437Z"
+      }
+    ],
+    "news": [
+      {
+        "_id": "6b0584654d46e2a42cd8f702",
+        "kind": "article",
+        "slug": "saha-degerlendirmesi-nasil-yapilir",
+        "__v": 0,
+        "body": "Her projeye başlamadan önce arsa/yapı durumu, erişim, çevre koşulları ve mevcut altyapı değerlendirilir.\n\nBu değerlendirme, doğru proje ve gerçekçi takvim oluşturmanın temelini oluşturur.",
+        "createdAt": "2026-11-24T12:34:45.753Z",
+        "featured": false,
+        "gallery": [],
+        "meta": {
+          "category": "Süreç",
+          "date": ""
+        },
+        "order": 1,
+        "status": "published",
+        "summary": "Bir projeye başlamadan önce sahada neleri incelediğimize dair kısa bir bakış.",
+        "title": "Saha değerlendirmesi nasıl yapılır?",
+        "updatedAt": "2026-11-24T17:47:26.439Z"
+      },
+      {
+        "_id": "6b0584654d46e2a42cd8f703",
+        "slug": "anahtar-teslim-ne-demek",
+        "kind": "article",
+        "__v": 0,
+        "body": "Anahtar teslim, projenin planlamadan teslime kadar tek ekip tarafından yürütülmesidir.\n\nMuhatap değişmez, kararlar şeffaf paylaşılır ve teslim eksiksiz yapılır.",
+        "createdAt": "2026-11-24T12:34:45.754Z",
+        "featured": false,
+        "gallery": [],
+        "meta": {
+          "category": "Hizmet",
+          "date": ""
+        },
+        "order": 2,
+        "status": "published",
+        "summary": "Tek muhatapla yürüyen anahtar teslim yaklaşımımızın kısa açıklaması.",
+        "title": "Anahtar teslim ne demek?",
+        "updatedAt": "2026-11-24T17:47:26.440Z"
+      }
+    ],
+    "references": []
+  },
+  "uploads": [
+    {
+      "name": "1795528440470-dsophb.jpg",
+      "url": "/uploads/1795528440470-dsophb.jpg",
+      "size": 358178,
+      "createdAt": "2026-11-24T17:58:01.159Z"
+    },
+    {
+      "name": "1795528435116-ruwymj.jpg",
+      "url": "/uploads/1795528435116-ruwymj.jpg",
+      "size": 226144,
+      "createdAt": "2026-11-24T17:58:00.891Z"
+    },
+    {
+      "name": "1795528430850-wwbka6.jpg",
+      "url": "/uploads/1795528430850-wwbka6.jpg",
+      "size": 248776,
+      "createdAt": "2026-11-24T17:58:00.671Z"
+    },
+    {
+      "name": "1795528425310-09a3hi.jpg",
+      "url": "/uploads/1795528425310-09a3hi.jpg",
+      "size": 316385,
+      "createdAt": "2026-11-24T17:58:00.222Z"
+    },
+    {
+      "name": "cayirova-10.jpg",
+      "url": "/uploads/cayirova-10.jpg",
+      "size": 78401,
+      "createdAt": "2026-11-24T13:52:55.083Z"
+    },
+    {
+      "name": "cayirova-11.jpg",
+      "url": "/uploads/cayirova-11.jpg",
+      "size": 127876,
+      "createdAt": "2026-11-24T13:52:55.083Z"
+    },
+    {
+      "name": "cayirova-06.jpg",
+      "url": "/uploads/cayirova-06.jpg",
+      "size": 301579,
+      "createdAt": "2026-11-24T13:52:55.082Z"
+    },
+    {
+      "name": "cayirova-07.jpg",
+      "url": "/uploads/cayirova-07.jpg",
+      "size": 108089,
+      "createdAt": "2026-11-24T13:52:55.082Z"
+    },
+    {
+      "name": "cayirova-08.jpg",
+      "url": "/uploads/cayirova-08.jpg",
+      "size": 139573,
+      "createdAt": "2026-11-24T13:52:55.082Z"
+    },
+    {
+      "name": "cayirova-09.jpg",
+      "url": "/uploads/cayirova-09.jpg",
+      "size": 110684,
+      "createdAt": "2026-11-24T13:52:55.082Z"
+    },
+    {
+      "name": "cayirova-05.jpg",
+      "url": "/uploads/cayirova-05.jpg",
+      "size": 203527,
+      "createdAt": "2026-11-24T13:52:55.081Z"
+    },
+    {
+      "name": "cayirova-01.jpg",
+      "url": "/uploads/cayirova-01.jpg",
+      "size": 235173,
+      "createdAt": "2026-11-24T13:52:55.080Z"
+    },
+    {
+      "name": "cayirova-02.jpg",
+      "url": "/uploads/cayirova-02.jpg",
+      "size": 170288,
+      "createdAt": "2026-11-24T13:52:55.080Z"
+    },
+    {
+      "name": "cayirova-03.jpg",
+      "url": "/uploads/cayirova-03.jpg",
+      "size": 185957,
+      "createdAt": "2026-11-24T13:52:55.080Z"
+    },
+    {
+      "name": "cayirova-04.jpg",
+      "url": "/uploads/cayirova-04.jpg",
+      "size": 186042,
+      "createdAt": "2026-11-24T13:52:55.080Z"
+    },
+    {
+      "name": "mustafapasa-11.jpg",
+      "url": "/uploads/mustafapasa-11.jpg",
+      "size": 201422,
+      "createdAt": "2026-11-24T13:52:55.080Z"
+    },
+    {
+      "name": "mustafapasa-06.jpg",
+      "url": "/uploads/mustafapasa-06.jpg",
+      "size": 183226,
+      "createdAt": "2026-11-24T13:52:55.079Z"
+    },
+    {
+      "name": "mustafapasa-07.jpg",
+      "url": "/uploads/mustafapasa-07.jpg",
+      "size": 181559,
+      "createdAt": "2026-11-24T13:52:55.079Z"
+    },
+    {
+      "name": "mustafapasa-08.jpg",
+      "url": "/uploads/mustafapasa-08.jpg",
+      "size": 171243,
+      "createdAt": "2026-11-24T13:52:55.079Z"
+    },
+    {
+      "name": "mustafapasa-09.jpg",
+      "url": "/uploads/mustafapasa-09.jpg",
+      "size": 160987,
+      "createdAt": "2026-11-24T13:52:55.079Z"
+    },
+    {
+      "name": "mustafapasa-10.jpg",
+      "url": "/uploads/mustafapasa-10.jpg",
+      "size": 160024,
+      "createdAt": "2026-11-24T13:52:55.079Z"
+    },
+    {
+      "name": "mustafapasa-04.jpg",
+      "url": "/uploads/mustafapasa-04.jpg",
+      "size": 160003,
+      "createdAt": "2026-11-24T13:52:55.078Z"
+    },
+    {
+      "name": "mustafapasa-05.jpg",
+      "url": "/uploads/mustafapasa-05.jpg",
+      "size": 151498,
+      "createdAt": "2026-11-24T13:52:55.078Z"
+    },
+    {
+      "name": "mustafapasa-03.jpg",
+      "url": "/uploads/mustafapasa-03.jpg",
+      "size": 183910,
+      "createdAt": "2026-11-24T13:52:55.077Z"
+    },
+    {
+      "name": "mustafapasa-02.jpg",
+      "url": "/uploads/mustafapasa-02.jpg",
+      "size": 165391,
+      "createdAt": "2026-11-24T13:52:55.076Z"
+    },
+    {
+      "name": "mustafapasa-01.jpg",
+      "url": "/uploads/mustafapasa-01.jpg",
+      "size": 172744,
+      "createdAt": "2026-11-24T13:52:55.075Z"
+    }
+  ]
+}

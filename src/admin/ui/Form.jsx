@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowDown, ArrowUp, Info, Plus, Trash2, Upload } from 'lucide-react'
-import { API_BASE, mediaUrl } from '../../lib/api'
+import { apiGet, apiUpload, mediaUrl } from '../../lib/api'
 
 export const inputClass =
   'w-full rounded-sm border border-line bg-white px-3 py-2.5 text-sm text-plum-900 outline-none transition focus:border-brand-700 focus:ring-1 focus:ring-brand-100'
@@ -54,9 +54,7 @@ export function MediaPicker({ value = '', onChange }) {
         setItems(mediaListCache)
         return
       }
-      const adminKey = localStorage.getItem('adminKey') || 'local-dev-key'
-      fetch(`${API_BASE}/uploads`, { headers: { 'x-admin-key': adminKey } })
-        .then((response) => (response.ok ? response.json() : Promise.reject(new Error('Medya listesi alınamadı'))))
+      apiGet('/uploads')
         .then((list) => {
           mediaListCache = list
           setItems(list)
@@ -103,16 +101,7 @@ export function ImageField({ label, hint, value = '', onChange }) {
     setUploading(true)
     setError('')
     try {
-      const adminKey = localStorage.getItem('adminKey') || 'local-dev-key'
-      const body = new FormData()
-      body.append('file', file)
-      const response = await fetch(`${API_BASE}/uploads`, {
-        method: 'POST',
-        headers: { 'x-admin-key': adminKey },
-        body,
-      })
-      const result = await response.json()
-      if (!response.ok) throw new Error(result.message || 'Yükleme hatası')
+      const result = await apiUpload(file)
       onChange(result.url)
       notifyMediaUploaded()
       setFile(null)

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Image as ImageIcon, Upload } from 'lucide-react'
 import { useApi } from '../hooks/useApi'
-import { API_BASE, mediaUrl } from '../lib/api'
+import { API_ENABLED, apiUpload, mediaUrl, STATIC_MODE_MESSAGE } from '../lib/api'
 import { Field, notifyMediaUploaded } from './ui/Form'
 
 export default function AdminMedia() {
@@ -11,20 +11,15 @@ export default function AdminMedia() {
   const [message, setMessage] = useState('')
 
   const upload = async () => {
+    if (!API_ENABLED) {
+      setMessage(STATIC_MODE_MESSAGE)
+      return
+    }
     if (!file) return
     setUploading(true)
     setMessage('')
     try {
-      const key = localStorage.getItem('adminKey') || 'local-dev-key'
-      const body = new FormData()
-      body.append('file', file)
-      const response = await fetch(`${API_BASE}/uploads`, {
-        method: 'POST',
-        headers: { 'x-admin-key': key },
-        body,
-      })
-      const result = await response.json()
-      if (!response.ok) throw new Error(result.message || 'Yükleme hatası')
+      const result = await apiUpload(file)
       setMessage(`${result.url} yüklendi`)
       setFile(null)
       notifyMediaUploaded()
@@ -46,6 +41,12 @@ export default function AdminMedia() {
         <code className="rounded bg-brand-50 px-1">/api/media</code> üzerinden sunulur.
       </p>
 
+      {!API_ENABLED && (
+        <p className="mt-6 rounded-sm border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          {STATIC_MODE_MESSAGE} Aşağıda mevcut görselleri görüntüleyebilirsiniz.
+        </p>
+      )}
+
       <section className="mt-8 rounded-sm border border-line bg-white p-6">
         <div className="flex flex-wrap items-end gap-4">
           <Field
@@ -63,7 +64,7 @@ export default function AdminMedia() {
           </Field>
           <button
             onClick={upload}
-            disabled={!file || uploading}
+            disabled={!API_ENABLED || !file || uploading}
             title="Seçilen görseli API uploads klasörüne yükle"
             className="inline-flex items-center gap-2 rounded-sm bg-brand-700 px-5 py-3 text-sm font-semibold text-white disabled:opacity-60"
           >
